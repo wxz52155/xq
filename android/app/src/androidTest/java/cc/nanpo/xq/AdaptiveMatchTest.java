@@ -26,7 +26,16 @@ public class AdaptiveMatchTest {
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
 
     @Test public void realMatchUsesSideRailAndNearlyFullHeightBoardInLandscape() throws IOException {
-        Intent launch = new Intent(instrumentation.getTargetContext(), MainActivity.class)
+        var context = instrumentation.getTargetContext();
+        // Keep the real update notifier from covering the layout while it is being measured and captured.
+        assertTrue(context.getSharedPreferences("update-check", 0).edit()
+                .putLong("lastReleaseCheck", System.currentTimeMillis()).commit());
+        GameState match = GameState.create(true, "ai", 1, true);
+        match.move("b2e2");
+        match.move("b7e7");
+        new Store(context).save(match);
+        assertTrue(context.getSharedPreferences("settings", 0).edit().putString("current", match.id).commit());
+        Intent launch = new Intent(context, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         MainActivity activity = (MainActivity) instrumentation.startActivitySync(launch);
         try {
@@ -57,6 +66,7 @@ public class AdaptiveMatchTest {
                         board.getHeight() >= shell.getHeight() - shell.getPaddingTop() - shell.getPaddingBottom() - 1);
                 assertTrue("The drawn board should occupy nearly the full height",
                         board.boardBounds().height() >= board.getHeight() * .86f);
+                assertEquals("Rotation must preserve the current match", match.rules().fen(), board.position.fen());
             });
             capture("match-landscape.png");
 

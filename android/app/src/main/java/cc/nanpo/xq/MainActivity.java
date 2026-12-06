@@ -79,8 +79,12 @@ public final class MainActivity extends AppCompatActivity implements RoomClient.
             voiceStatus = message;
             renderSide();
         });
-        updates = new Updates(this, this::notice);
+        updates = new Updates(this, this::notice, this::dialog);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applySettings();
         buildUi();
@@ -215,7 +219,8 @@ public final class MainActivity extends AppCompatActivity implements RoomClient.
                 match.configurePanel(toolbar, gameLabel, moveList);
             } else {
                 moveList = null;
-                content.addView(toolbar, new LinearLayout.LayoutParams(-1, ui.dp(56)));
+                toolbar.setMinimumHeight(ui.dp(64));
+                content.addView(toolbar, new LinearLayout.LayoutParams(-1, -2));
             }
         } else {
             moveList = null;

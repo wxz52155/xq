@@ -1,7 +1,6 @@
 package cc.nanpo.xq;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
@@ -12,6 +11,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public final class Updates {
     private static final String FEED = "https://api.github.com/repos/wxz52155/xq/releases?per_page=30";
@@ -35,15 +36,17 @@ public final class Updates {
     private final Activity activity;
     private final SharedPreferences preferences;
     private final Consumer<String> notice;
+    private final Supplier<MaterialAlertDialogBuilder> dialogs;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final OkHttpClient http = new OkHttpClient.Builder().callTimeout(3, TimeUnit.MINUTES).build();
     private boolean checking, downloading, foreground, awaitingInstall;
     private Runnable pendingPrompt;
 
-    public Updates(Activity activity, Consumer<String> notice) {
+    public Updates(Activity activity, Consumer<String> notice, Supplier<MaterialAlertDialogBuilder> dialogs) {
         this.activity = activity;
         this.notice = notice;
+        this.dialogs = dialogs;
         preferences = activity.getSharedPreferences("update-check", 0);
     }
 
@@ -67,9 +70,9 @@ public final class Updates {
                 }
                 if (BuildConfig.DEBUG) {
                     String title = release.preview() ? "有新版预览可下载" : "弈间正式版已发布";
-                    showPrompt(() -> new AlertDialog.Builder(activity)
+                    showPrompt(() -> dialogs.get()
                             .setTitle(title)
-                            .setMessage("在 Releases 页面下载 APK。可以在设置中导出棋谱，再导入新版。")
+                            .setMessage("可以在「棋谱」右上角的菜单导出当前棋谱，再导入正式版。")
                             .setNegativeButton("稍后", null)
                             .setPositiveButton("打开下载页", (d, w) ->
                                     activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(release.page()))))
@@ -82,7 +85,7 @@ public final class Updates {
                 String sha = manifest.getString("sha256");
                 if (version != release.versionCode() || !url.equals(release.apkUrl()) ||
                         !sha.matches("[a-f0-9]{64}")) throw new IOException("更新清单校验失败");
-                showPrompt(() -> new AlertDialog.Builder(activity)
+                showPrompt(() -> dialogs.get()
                         .setTitle("发现新版 " + manifest.optString("versionName"))
                         .setMessage(manifest.optString("notes", "弈间版本更新") +
                                 "\n\n下载后会校验安装包和签名，再由系统询问是否安装。棋谱将保留。")
@@ -165,7 +168,7 @@ public final class Updates {
 
     private void install() {
         if (!activity.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(activity)
+            dialogs.get()
                     .setTitle("允许安装弈间更新")
                     .setMessage("请在系统设置中允许弈间安装应用，返回后由系统确认安装。")
                     .setNegativeButton("取消", null)

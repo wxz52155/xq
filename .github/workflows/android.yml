@@ -126,6 +126,13 @@ jobs:
         with:
           name: android-release-package
           path: release
+      - name: Fetch the signed pre-redesign APK for upgrade testing
+        if: needs.apk.outputs.signed == 'true'
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://github.com/wxz52155/xq/releases/download/android-v1.0.7/yijian-android.apk' \
+            --output release/pre-redesign.apk
+          echo '2adfbabd05dd880dbef3ba89dfefc794505fc7ae633f8eb7ad4d275bb45c1ce7  release/pre-redesign.apk' | sha256sum --check
       - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -147,7 +154,9 @@ jobs:
             grep 'OK (' native-device-test.txt
             mkdir -p android-layouts
             for image in match-portrait match-landscape new-game-landscape; do adb exec-out run-as cc.nanpo.xq.preview cat "files/$image.png" > "android-layouts/$image.png" && test -s "android-layouts/$image.png" || exit 1; done
-            [ "$SIGNED" != 'true' ] || adb install release/yijian-android.apk
+            [ "$SIGNED" != 'true' ] || adb install release/pre-redesign.apk
+            [ "$SIGNED" != 'true' ] || adb install -r release/yijian-android.apk
+            [ "$SIGNED" != 'true' ] || adb shell dumpsys package cc.nanpo.xq | grep -F "versionCode=$((1000 + GITHUB_RUN_NUMBER)) "
             [ "$SIGNED" != 'true' ] || adb shell am start -W -n cc.nanpo.xq/.MainActivity | tee native-release-start.txt
             [ "$SIGNED" != 'true' ] || grep -F 'Status: ok' native-release-start.txt
             [ "$SIGNED" != 'true' ] || adb shell pidof cc.nanpo.xq
