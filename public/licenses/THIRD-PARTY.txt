@@ -1,0 +1,61 @@
+弈间 / Yijian — Third-party notices and corresponding source
+
+Application: GPL-3.0-only.
+Full application source, modifications, build scripts and exact dependency lockfile:
+https://github.com/wxz52155/xq
+Build: Node.js >=22.12; npm ci; npm run build.
+License: /licenses/GPL-3.0.txt
+
+Xiangqi rules:
+Copyright the chess-train contributors. GPL-3.0-only.
+https://github.com/chuccp/chess-train
+Reference commit: 43cde5c6470736a48678f6f873c8268b2f0d6ba2
+Copied packages/xiangqi/src/index.ts and its tests into src/rules.
+UI, game adapters and networking are new. The adapter adds unilateral
+perpetual-check adjudication on top of upstream repetition detection.
+
+Pikafish:
+Copyright the Pikafish and Stockfish contributors. GPL-3.0.
+Source: https://github.com/official-pikafish/Pikafish
+Engine id: Pikafish dev-20240226-98b20a33
+Pinned source revision prefix: 98b20a33
+Unmodified official browser artifacts, retrieved from:
+https://ai.pikafish.org/wasm/single/pikafish.js
+https://ai.pikafish.org/wasm/single/pikafish.wasm
+https://ai.pikafish.org/wasm/data/pikafish.data
+Build/reproduction and pinned artifact provenance:
+https://github.com/ningh-o/engine-builds
+https://github.com/chuccp/chess-train/blob/43cde5c6470736a48678f6f873c8268b2f0d6ba2/docs/ENGINE-PROVENANCE.md
+Application adapter: public/engines/pikafish/worker.js.
+NNUE weights in pikafish.data have a separate NNUE-License:
+/licenses/NNUE-License.txt
+This distribution is free and noncommercial, with no ads or paid features.
+
+Stockfish.js:
+Copyright Nathan Rugg, Chess.com, and the Stockfish contributors. GPL-3.0.
+Source: https://github.com/nmrugg/stockfish.js
+Version: stockfish npm 19.0.1; Stockfish 19 Lite single-threaded.
+Upstream build script: https://github.com/nmrugg/stockfish.js/blob/master/build.js
+Build instructions: https://github.com/nmrugg/stockfish.js#how-do-i-compile-the-engine
+Unmodified stockfish-19-lite-single.js and .wasm, selected from the npm package.
+All distributed engine artifact SHA-256 values are in scripts/prepare-engines.mjs
+and in /engines/manifest.json in the deployed site.
+
+chess.js:
+Copyright Jeff Hlywa and contributors. BSD-2-Clause.
+https://github.com/jhlywa/chess.js
+Full notice: /licenses/chess-js.txt
+
+React / React DOM:
+Copyright Meta Platforms, Inc. and affiliates. MIT.
+https://github.com/facebook/react
+License: /licenses/react.txt
+
+Lucide:
+Copyright Lucide Contributors. ISC.
+Some icons are derived from Feather (MIT, Cole Bemis).
+https://github.com/lucide-icons/lucide
+License: /licenses/lucide.txt
+
+Original board artwork and SVG chess pieces are part of this application's
+GPL-3.0-only source. No remote fonts, proprietary piece images or analytics.

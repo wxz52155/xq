@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/engines/pikafish/pikafish.js",
+    "sha256": "853b8b8489bb1f8b63b6ff39673f04ee2dbfc4009e732ed823dfa4f8033e9c3e"
+  },
+  {
+    "path": "/engines/pikafish/pikafish.wasm",
+    "sha256": "625dbdd6cb7717204ec25fa0fc5e4ba9f6278ab901a52294ff29b975302cd9f6"
+  },
+  {
+    "path": "/engines/pikafish/pikafish.data",
+    "sha256": "d19746bb9eccbb8d65b5f7eaf9f5a9622a1ddde5847c12a0ef18afe864296ee2"
+  },
+  {
+    "path": "/engines/stockfish/stockfish-19-lite-single.js",
+    "sha256": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a"
+  },
+  {
+    "path": "/engines/stockfish/stockfish-19-lite-single.wasm",
+    "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de"
+  }
+]
