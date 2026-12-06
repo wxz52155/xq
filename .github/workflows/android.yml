@@ -28,9 +28,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - uses: android-actions/setup-android@v3
       - name: Prepare Android SDK and native toolchain
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+        run: |
+          sdkmanager_bin="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager_bin"
+          "$sdkmanager_bin" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+
       - run: npm ci
       - name: Prepare native audio and cross-platform rules fixtures
         run: node android/scripts/prepare.mjs
