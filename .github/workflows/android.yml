@@ -37,6 +37,8 @@ jobs:
       - run: npm ci
       - name: Prepare native audio and cross-platform rules fixtures
         run: node android/scripts/prepare.mjs
+      - name: Validate native rules and app sources before engine packaging
+        run: gradle -p android --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug
       - uses: actions/cache@v4
         id: native-engines
         with:
@@ -62,7 +64,7 @@ jobs:
             echo 'signed=false' >> "$GITHUB_OUTPUT"
             echo '### Preview APK only: configure the fixed release signing secrets to enable safe upgradeable releases.' >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Test rules, lint and build native APKs
+      - name: Build native APKs
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -71,7 +73,7 @@ jobs:
         run: |
           export ANDROID_VERSION_CODE=$((1000 + ANDROID_VERSION_CODE))
           export ANDROID_VERSION_NAME="1.0.${{ github.run_number }}"
-          gradle -p android --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest
+          gradle -p android --no-daemon --stacktrace :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest
       - name: Upload installable preview APK and test APK
         uses: actions/upload-artifact@v4
         with:
