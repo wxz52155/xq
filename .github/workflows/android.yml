@@ -145,10 +145,17 @@ jobs:
             adb shell am instrument -w cc.nanpo.xq.preview.test/androidx.test.runner.AndroidJUnitRunner | tee native-device-test.txt
             ! grep -E 'FAILURES|INSTRUMENTATION_FAILED|Process crashed' native-device-test.txt
             grep 'OK (' native-device-test.txt
+            mkdir -p android-layouts
+            for image in match-portrait match-landscape new-game-landscape; do adb exec-out run-as cc.nanpo.xq.preview cat "files/$image.png" > "android-layouts/$image.png" && test -s "android-layouts/$image.png" || exit 1; done
             [ "$SIGNED" != 'true' ] || adb install release/yijian-android.apk
             [ "$SIGNED" != 'true' ] || adb shell am start -W -n cc.nanpo.xq/.MainActivity | tee native-release-start.txt
             [ "$SIGNED" != 'true' ] || grep -F 'Status: ok' native-release-start.txt
             [ "$SIGNED" != 'true' ] || adb shell pidof cc.nanpo.xq
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-layouts-${{ matrix.profile }}
+          path: android-layouts/*.png
   release:
     needs: [apk, device-tests]
     if: github.ref == 'refs/heads/main'
