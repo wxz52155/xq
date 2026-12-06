@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { encodeCode, decodeCode, parseMessage } from './peer';
+import { invitationUrl, parseMessage, roomCodeFromInput } from './room-protocol';
 
-describe('直连消息边界', () => {
-  it('连接码压缩往返并拒绝损坏数据', async () => {
-    const data = { v: 1 as const, type: 'offer' as const, room: 'room', sdp: 'v=0\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\n' };
-    expect(await decodeCode(await encodeCode(data))).toEqual(data);
-    await expect(decodeCode('123456')).rejects.toThrow();
-    await expect(decodeCode(await encodeCode({ ...data, sdp: data.sdp + 'm=audio 9 RTP/AVP 0' }))).rejects.toThrow();
+describe('房间邀请与消息边界', () => {
+  it('支持六位码和完整邀请链接，保留数字原样', () => {
+    expect(roomCodeFromInput(' 123456 ')).toBe('123456');
+    expect(roomCodeFromInput('https://xq.nanpo.cc/?room=123456')).toBe('123456');
+    expect(invitationUrl('123456', 'https://xq.nanpo.cc')).toBe('https://xq.nanpo.cc/?room=123456');
+    for (const input of ['12345', '1234567', 'YJ1.xxx', 'abcdef', 'https://example.com/?room=abc']) expect(() => roomCodeFromInput(input)).toThrow();
   });
-  it('拒绝越界、未知指令和无效快照', () => {
+  it('拒绝越界、未知指令和无效语音信令', () => {
     expect(() => parseMessage(JSON.stringify({ type: 'move', ply: -1 }))).toThrow();
     expect(() => parseMessage(JSON.stringify({ type: 'hello', session: {} }))).toThrow();
-    expect(() => parseMessage(JSON.stringify({ type: 'delete-all' }))).toThrow();
+    expect(() => parseMessage(JSON.stringify({ type: 'signal', signal: { description: { type: 'offer', sdp: 'x'.repeat(24000) } } }))).toThrow();
+    expect(parseMessage(JSON.stringify({ type: 'microphone', enabled: false }))).toEqual({ type: 'microphone', enabled: false });
   });
 });

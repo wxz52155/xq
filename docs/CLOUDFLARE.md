@@ -1,75 +1,72 @@
 # Cloudflare 部署与排查
 
-项目为 Vite 静态应用，AI 在用户浏览器的 Worker 中运行。Cloudflare 负责分发网页和引擎文件，不负责计算 AI 或中转对局。
+线上地址：https://xq.nanpo.cc/ 。项目现在使用 Workers Static Assets + Durable Objects，好友房间需要 Worker 后端；仅上传静态文件到 Pages 无法使用房间功能。
 
-## 推荐：Cloudflare Pages Git 集成
+## 构建与部署
 
-1. 在 Cloudflare 控制台进入 Workers & Pages，创建 Pages 项目并连接 GitHub 仓库 `wxz52155/xq`。
-2. 生产分支 `main`，根目录留空，构建命令 `npm run build`，构建输出目录 `dist`。
-3. 设置环境变量 `NODE_VERSION=22`，保存并部署。
-4. 构建日志应出现“引擎资源校验完成”和“Cloudflare 检查通过”。
-5. 在项目 Custom domains 中绑定自有域名，根据 Cloudflare 提示完成 DNS 验证。
-
-构建环境必须允许下载 npm 依赖与 `https://ai.pikafish.org/wasm/` 固定资源。下载仅发生在构建时；玩家打开网页后不需要访问该来源。脚本对文件哈希不符会直接失败，不会悄悄发布损坏引擎。
-
-`public/_headers` 和 `public/_redirects` 会复制到输出目录，用于安全响应头、WASM 类型与 SPA 回退。两种引擎均为单线程，不需要 SharedArrayBuffer 或 COOP / COEP。
-
-## 本机上传 Pages
+需要 Node.js 22.12+。首次安装后执行：
 
 ```sh
 npm ci
-npx wrangler login
-npx wrangler pages project create xq --production-branch main
-npm run deploy:pages
-```
-
-如果 Pages 项目已经存在，不需要重复创建。`deploy:pages` 命令会先完成生产构建，再上传 dist。项目名不是 `xq` 时改用：
-
-```sh
 npm run build
-npx wrangler pages deploy dist --project-name 你的项目名称
-```
-
-## Workers 静态部署
-
-Cloudflare 也支持通过 Workers 托管静态应用，仓库提供 `wrangler.jsonc`：
-
-```sh
-npm ci
 npx wrangler login
 npm run deploy:workers
 ```
 
-使用 Cloudflare Workers Git 构建时，构建命令设为 `npm run build`，部署命令设为 `npx wrangler deploy`。项目不需要 Worker 脚本或数据库绑定；`assets.directory` 指向 `dist`，SPA 回退由配置处理。
+`npm run build` 会生成 Cloudflare 绑定类型、检查前后端类型、下载并核验固定 AI 引擎、生成带版本的离线缓存，并检查文件大小。`wrangler.jsonc` 包含：
 
-## 国内网络
+- `xq` Worker 与 `xq.nanpo.cc` 自定义域名。
+- `ASSETS` 静态资源与 `/api/*` 优先进入 Worker 的路由。
+- `ROOMS`：每个六位房间码对应一个 SQLite Durable Object，首次部署通过 `rooms-v1` migration 创建。
+- `ROOM_LIMITER`：每个来源 IP 每分钟最多 40 次房间 HTTP 操作，限制创建与猜码。
+- 日志与抽样追踪。请求凭据不放在 URL 中。
 
-Cloudflare 与 Vercel 是独立的部署平台，项目没有 Vercel 依赖。但 `pages.dev`、`workers.dev` 或某个出口 IP 在不同网络中的连通性可能变化。自有域名和真实网络验收仍然需要，不能仅依据“构建成功”认定国内可访问。
+在 Workers Builds 中，构建命令为 `npm run build`，部署命令为 `npx wrangler deploy`。本项目无需 AI API Key。构建需能访问 npm 与 Pikafish 官方固定资源地址。
 
-运行时不使用 Google 字体、jsDelivr、unpkg 或远端 AI 服务。STUN 默认使用 `stun.cloudflare.com:3478`，仅好友联机时需要；其可达性也要在实际网络测试。
+## 本地联调与测试
 
-## 发布后验收
+```sh
+npm run build
+npm run dev:rooms
+# 直接打开 http://127.0.0.1:8787/，在另一个终端运行：
+npm run test:rooms
+npm test
+```
 
-1. 打开自有域名，确认没有页面、JS、WASM 的 404。
-2. 中国象棋执红走“炮二平五”，确认 Pikafish 合法应手；国际象棋走 e2-e4，确认 Stockfish 应手。
-3. 切换至少两档难度，确认对局可继续。
-4. 用两台设备互换邀请和应答码，测试双方各走一步、悔棋协商与求和。
-5. 刷新并重新交换码，确认相同棋谱可重连。
-6. 在设置里点击“准备离线对弈”，等待校验和两种引擎自检成功，再断网关闭、重新打开站点，测试 AI 对战。
-7. 检查手机竖屏、横屏、平板和电脑，确认页面无横向溢出，棋盘不被弹窗或操作按钮覆盖。
+`npm run dev` 提供 Vite 热更新，并将 `/api` 和 WebSocket 代理到 8787。后端需保持运行。
+
+## 房间与语音
+
+创建房间后自动分配六位数字码，完整邀请链接格式为 `https://xq.nanpo.cc/?room=123456`。每个房间两位棋手，有效期 24 小时。浏览器本地保存各自席位凭据，刷新后自动重连；第三位棋手无法加入。Cloudflare 暂存当前房间棋谱、执子和协商状态，过期自动清理；历史棋谱继续保存在浏览器。
+
+棋步由服务端校验轮次、合法走法和局面，再同步给双方。悔棋、求和与重新开局需要对方同意，重开后房间码不变。断线时棋盘暂停，自动尝试重连。
+
+麦克风默认关闭，仅在点击“开启麦克风”后调用 `getUserMedia`。关闭按钮、离开房间和断线会停止实际音轨；迟到的授权也会立即释放音轨。`Permissions-Policy` 只允许本站申请麦克风，禁用摄像头。语音通过 WebRTC 加密直连，Cloudflare 仅转发协商信令，不录音。接收语音被浏览器自动播放策略拦截时，界面提供“播放好友语音”按钮。
+
+默认使用 Cloudflare 公共 STUN。严格 NAT 或企业防火墙下，语音可能无法直连；界面会提示重试或切换网络，走棋仍通过 WebSocket 正常同步。当前没有配置付费 TURN 中继。
+
+## 音效与中文报棋
+
+“设置”中可独立开关棋子拟音和趣味中文喊话，并按场景试听主音效 / 备用。使用用户提供的音效包 MP3，57 类事件、372 个混合 / 纯人声 / 拟音资源共约 7.9 MiB。网页内嵌的 183 条混合音频已与原文件逐字节核对。没有浏览器 TTS 或旧版系统声音回退。
+
+普通访问只下载用到的音频；“准备离线对弈”会缓存完整选定素材。生产构建按 `public/audio/manifest.json` 验证全部音效文件的 SHA-256。来源说明随站点发布于 `/audio/ATTRIBUTION.txt`，具体台词选择见 [AUDIO.md](AUDIO.md)。
+
+## 发布验收
+
+1. 运行 `npm test` 与 `npm run build`，再用 `npx wrangler deploy --dry-run` 检查打包。
+2. `node scripts/test-rooms.mjs https://xq.nanpo.cc` 测试真实双端 WebSocket：两席、满员、错误凭据、轮次、同步走棋、悔棋、语音信令、断线与重连、同房间重开。
+3. 两台真实设备分别创建 / 打开邀请链接或输入房间码，确认棋盘与执子正确。
+4. 两侧手动允许麦克风，确认能互相听见；关闭后不再收音。测试拒绝权限、扬声器播放按钮与离开房间。
+5. 测试各场景音效试听、两种棋 AI 应手及离线准备。房间和语音需要网络，本地 AI 对弈可离线。
 
 ## 常见问题
 
-- **构建下载超时**：检查构建环境能否访问 npm 与官方引擎来源，重新触发构建。不要跳过哈希验证。
-- **上传文件超过 25 MiB**：确保使用准备脚本挑选的 Stockfish Lite，而不是约 95 MB 的完整模型。
-- **AI 请求返回 HTML**：通常是引擎文件缺失，被 SPA 回退重写为首页。确认执行了 `npm run build`，且完整上传 dist。
-- **旧页面缓存**：关掉其他本站标签页后重新打开；新 Service Worker 在旧页面退出后接管。必要时清除本站缓存，但先导出棋谱。
-- **联机一直连接中**：确认交换的是当前邀请 / 应答码，双方未刷新。换网络尝试；严格 NAT 可在高级连接选项配置短期 TURN 凭据。
-- **离线准备失败**：先确保 HTTPS、存储空间足够且不是限制缓存的隐私模式。只有看到“离线就绪”后才可依赖离线使用。
+- **找不到房间**：确认输入六位数字；房间 24 小时过期，过期后由好友重新创建。
+- **房间满员**：已经有两位棋手。重新进入时使用原浏览器，不清除本站数据。
+- **同一浏览器开两个标签页**：共用席位凭据，新标签会替换旧连接。测试双人请用不同设备或浏览器配置文件。
+- **麦克风不弹授权**：通过 HTTPS 打开；检查地址栏麦克风权限。好友进入房间后按钮才可开启。
+- **能下棋但语音连接失败**：重连语音或换网络；严格 NAT 需另外接入 TURN。
+- **看不到新功能**：刷新页面；离线服务安装新版后会自动接管，原有棋谱会保留。
+- **国内访问**：需在实际网络验收，自定义域名不保证所有运营商均可达。
 
-## 官方资料
-
-- [Cloudflare Pages 构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/)
-- [Pages 资源限制](https://developers.cloudflare.com/pages/platform/limits/)
-- [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
-- [Cloudflare STUN / TURN](https://developers.cloudflare.com/realtime/turn/)
+参考：[Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)、[Durable Objects WebSocket Hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)、[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)。

@@ -59,3 +59,5 @@ License: /licenses/lucide.txt
 
 Original board artwork and SVG chess pieces are part of this application's
 GPL-3.0-only source. No remote fonts, proprietary piece images or analytics.
+
+趣味音效：用户提供 boardgame-funny-sfx-pack 2。拟音为原创程序合成，人声由 Qwen3-TTS 生成；合成语音，不是真人录音。完整来源与生成说明：/audio/ATTRIBUTION.txt。项目不再使用浏览器 TTS 播报坐标。

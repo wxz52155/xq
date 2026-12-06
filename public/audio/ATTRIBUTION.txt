@@ -1,0 +1,8 @@
+棋类搞笑音效合集 — 许可与生成说明
+
+1) 程序拟音：NumPy / SciPy 原创合成，不含第三方版权采样。
+2) 人声：Qwen3-TTS-12Hz-0.6B-CustomVoice + Tokenizer-12Hz
+   https://github.com/QwenLM/Qwen3-TTS
+   License: Apache-2.0
+   合成语音，不是真人录音。
+3) 转码：ffmpeg / libmp3lame

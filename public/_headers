@@ -1,10 +1,13 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
 /engines/*
   Cache-Control: public, max-age=86400
 /*.wasm
   Content-Type: application/wasm
 /sw.js
   Cache-Control: no-cache
+
+/audio/*
+  Cache-Control: public, max-age=86400

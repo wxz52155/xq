@@ -1,23 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftRight, BookOpen, Check, ChevronDown, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, CircleHelp, Copy, Download, Flag, Handshake, History, Lightbulb, Link2, LoaderCircle, Monitor, Moon, MoreHorizontal, PanelRightClose, Play, Plus, RotateCcw, Settings2, ShieldCheck, Sparkles, Sun, Swords, Upload, Users, Wifi, WifiOff, X } from 'lucide-react';
+import { ArrowLeftRight, BookOpen, Check, ChevronDown, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, CircleHelp, Copy, Download, Flag, Handshake, History, Lightbulb, Link2, LoaderCircle, Maximize2, Minimize2, Monitor, Moon, MoreHorizontal, PanelRightClose, Play, Plus, RotateCcw, Settings2, ShieldCheck, Sparkles, Sun, Swords, Upload, Users, WifiOff, Volume2, X } from 'lucide-react';
 import Board, { ChessPiece } from './Board';
+import { lastMoveDetails } from './move-details';
 import { Modal, Toggle } from './components';
 import { createSession, exportPgn, gameView, importPgn, KIND_NAMES, LEVEL_NAMES, MODE_NAMES, opposite, outcomeText, playMove, sideName, validateSession, type GameView, type Kind, type Level, type Mode, type Session, type Side } from './game';
 import { searchMove, stopEngines, type EngineProgress } from './engine';
-import { DEFAULT_ICE, PeerLink, type Action, type LinkState, type WireMessage } from './peer';
+import { AI_DELAY_OPTIONS, normalizeAiDelay, pacedAiMove, type AiDelay } from './ai-delay';
+import { RoomLink, type Action, type LinkState } from './peer';
+import { invitationUrl, roomCodeFromInput } from './room-protocol';
+import { INITIAL_VOICE, type VoiceStatus } from './voice';
+import { AUDIO_CATALOG, invalidMoveSound, MoveAudio } from './sound';
+import { RoomControls } from './RoomPanel';
 import { listSessions, saveSession } from './storage';
 import { prepareOffline } from './offline';
 
 type Page = 'play' | 'history';
 type Dialog = 'setup' | 'settings' | 'online' | 'rules' | 'about' | null;
-interface Settings { hints: boolean; sound: boolean; face: boolean; autoFlip: boolean; dark: boolean; animation: boolean }
+interface Settings { hints: boolean; sound: boolean; voice: boolean; face: boolean; autoFlip: boolean; dark: boolean; animation: boolean; aiDelay: AiDelay }
 interface Request { direction: 'in' | 'out'; token: string; action: Action; ply: number; before: string; id: string }
 interface Confirm { title: string; text: string; run: () => void }
 const ACTION_NAMES: Record<Action, string> = { undo: '悔棋', draw: '求和', restart: '重新开局' };
-const LINK_NAMES: Record<LinkState, string> = { idle: '尚未连接', gathering: '正在准备连接码', waiting: '等待交换连接码', connecting: '正在连接好友', connected: '好友已连接', disconnected: '连接已中断', failed: '直连未成功' };
+const LINK_NAMES: Record<LinkState, string> = { idle: '尚未加入房间', waiting: '等待好友入座', connecting: '正在进入房间', connected: '好友已入座', disconnected: '网络中断，正在重连', failed: '连接未成功' };
 function loadSettings(): Settings {
-  const defaults = { hints: true, sound: true, face: false, autoFlip: false, dark: false, animation: true };
-  try { const v = JSON.parse(localStorage.getItem('yijian-settings') ?? '{}'); for (const key of Object.keys(defaults) as (keyof Settings)[]) if (typeof v[key] === 'boolean') defaults[key] = v[key]; } catch { /* storage may be disabled */ }
+  const defaults: Settings = { hints: true, sound: true, voice: true, face: false, autoFlip: false, dark: false, animation: true, aiDelay: 'random' };
+  try { const v = JSON.parse(localStorage.getItem('yijian-settings') ?? '{}'); for (const key of ['hints', 'sound', 'voice', 'face', 'autoFlip', 'dark', 'animation'] as const) if (typeof v[key] === 'boolean') defaults[key] = v[key]; defaults.aiDelay = normalizeAiDelay(v.aiDelay); } catch { /* storage may be disabled */ }
   return defaults;
 }
 function getError(e: unknown) { return e instanceof Error ? e.message : '操作未完成，请重试'; }
@@ -29,6 +35,8 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [history, setHistory] = useState<Session[]>([]);
   const [page, setPage] = useState<Page>('play');
+  const [fullscreen, setFullscreen] = useState(false);
+  const appRef = useRef<HTMLDivElement>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [setupKind, setSetupKind] = useState<Kind>('xiangqi');
   const [setupMode, setSetupMode] = useState<Mode>('ai');
@@ -37,6 +45,7 @@ export default function App() {
   const [selected, setSelected] = useState<number | null>(null);
   const [orientation, setOrientation] = useState<Side>('w');
   const [replay, setReplay] = useState<number | null>(null);
+  const [moveReplay, setMoveReplay] = useState(0);
   const [promotion, setPromotion] = useState<{ from: number; to: number } | null>(null);
   const [hint, setHint] = useState<{ from: number; to: number }>();
   const [settings, setSettings] = useState(loadSettings);
@@ -44,28 +53,33 @@ export default function App() {
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [engine, setEngine] = useState<EngineProgress | null>(null);
   const [engineError, setEngineError] = useState('');
+  const [aiWaiting, setAiWaiting] = useState(false);
   const [retry, setRetry] = useState(0);
   const [hintBusy, setHintBusy] = useState(false);
   const hintController = useRef<AbortController | null>(null);
   const [linkState, setLinkState] = useState<LinkState>('idle');
-  const linkRef = useRef<PeerLink | null>(null);
-  const hostRef = useRef(false);
+  const linkRef = useRef<RoomLink | null>(null);
   const [onlineTab, setOnlineTab] = useState<'host' | 'guest'>('host');
-  const [invite, setInvite] = useState('');
-  const [answer, setAnswer] = useState('');
+  const [roomCode, setRoomCode] = useState('');
+  const [voice, setVoice] = useState<VoiceStatus>({ ...INITIAL_VOICE });
+  const [peerMic, setPeerMic] = useState(false);
+  const roomStartup = useRef(false);
   const [codeInput, setCodeInput] = useState('');
   const [linkBusy, setLinkBusy] = useState(false);
   const [linkError, setLinkError] = useState('');
   const [request, setRequest] = useState<Request | null>(null);
   const requestRef = useRef<Request | null>(null);
-  const [iceText, setIceText] = useState('');
-  const [advanced, setAdvanced] = useState(false);
   const importInput = useRef<HTMLInputElement>(null);
   const moveList = useRef<HTMLDivElement>(null);
-  const audio = useRef<AudioContext | null>(null);
+  const sounds = useRef<MoveAudio | null>(null);
+  const settingsRef = useRef(settings); settingsRef.current = settings;
+  function soundController() { sounds.current ??= new MoveAudio(); sounds.current.onError = message => setToast(message); sounds.current.onStatus = setSoundStatus; return sounds.current; }
   const [historyKind, setHistoryKind] = useState<Kind | 'all'>('all');
   const [offlineState, setOfflineState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [offlineNote, setOfflineNote] = useState('');
+  const [sampleEvent, setSampleEvent] = useState('move_horse');
+  const [sampleText, setSampleText] = useState('');
+  const [soundStatus, setSoundStatus] = useState('');
 
   const live = useMemo(() => gameView(session), [session]);
   const view = useMemo(() => replay === null ? live : gameView(session, replay), [session, live, replay]);
@@ -73,6 +87,7 @@ export default function App() {
   const onlineReady = session.mode !== 'online' || linkState === 'connected';
   const busy = !loaded || replay !== null || !!live.outcome || hintBusy || !!request || !onlineReady || (session.mode !== 'local' && live.turn !== session.player);
   const activePly = replay ?? session.moves.length;
+  const moveDetails = useMemo(() => lastMoveDetails(session, view), [session, view]);
   const notify = useCallback((message: string) => setToast(message), []);
 
   const commit = useCallback((next: Session) => {
@@ -80,18 +95,12 @@ export default function App() {
   }, []);
   const clearRequest = useCallback(() => { requestRef.current = null; setRequest(null); }, []);
   const setPending = useCallback((r: Request) => { requestRef.current = r; setRequest(r); }, []);
-  const playSound = useCallback(() => {
-    if (!settings.sound) return;
-    try {
-      audio.current ??= new AudioContext();
-      const ctx = audio.current;
-      if (ctx.state !== 'running') { void ctx.resume().catch(() => {}); return; }
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = 'sine'; osc.frequency.setValueAtTime(620, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + .075);
-      gain.gain.setValueAtTime(.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .09);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + .1);
-    } catch { /* audio unavailable */ }
-  }, [settings.sound]);
+  const playFeedback = useCallback((before: Session, after: Session) => {
+    sounds.current ??= new MoveAudio();
+    sounds.current.play(before, after, settingsRef.current);
+  }, []);
+
+  function playEvent(event: string, kind = ref.current.kind) { soundController().event(kind, event, settingsRef.current); }
 
   useEffect(() => {
     let cancelled = false;
@@ -118,94 +127,93 @@ export default function App() {
   useEffect(() => { if (moveList.current && replay === null) moveList.current.scrollTop = moveList.current.scrollHeight; }, [session.moves.length, replay]);
   useEffect(() => { hintController.current?.abort(); setHintBusy(false); setHint(undefined); }, [session.id, session.moves.length, session.mode, replay]);
   useEffect(() => {
-    setEngine(null);
+    setEngine(null); setAiWaiting(false);
     if (!loaded || replay !== null || session.mode !== 'ai' || live.outcome || live.turn === session.player) return;
     const controller = new AbortController(), before = live.fen, id = session.id;
-    searchMove(session, controller.signal, progress => { if (!controller.signal.aborted) setEngine(progress); }).then(uci => {
+    pacedAiMove(() => searchMove(session, controller.signal, progress => { if (!controller.signal.aborted) setEngine(progress); }), settings.aiDelay, controller.signal, () => { if (!controller.signal.aborted) setAiWaiting(true); }).then(uci => {
       if (controller.signal.aborted || ref.current.id !== id || gameView(ref.current).fen !== before) return;
-      commit(playMove(ref.current, uci)); playSound();
-    }).catch(error => { if (!controller.signal.aborted) setEngineError(getError(error)); }).finally(() => { if (!controller.signal.aborted) setEngine(null); });
+      const beforeSession = ref.current, next = playMove(beforeSession, uci);
+      commit(next); playFeedback(beforeSession, next);
+    }).catch(error => { if (!controller.signal.aborted) setEngineError(getError(error)); }).finally(() => { if (!controller.signal.aborted) { setEngine(null); setAiWaiting(false); } });
     return () => controller.abort();
-  }, [loaded, replay, session.id, session.moves, session.mode, session.player, session.level, session.outcome, live.turn, live.fen, live.outcome, retry, commit, playSound]);
-  useEffect(() => () => { linkRef.current?.close(); hintController.current?.abort(); stopEngines(); audio.current?.close().catch(() => {}); }, []);
+  }, [loaded, replay, session.id, session.moves, session.mode, session.player, session.level, session.outcome, live.turn, live.fen, live.outcome, settings.aiDelay, retry, commit, playFeedback]);
+  useEffect(() => () => { linkRef.current?.close(); hintController.current?.abort(); stopEngines(); sounds.current?.dispose(); sounds.current = null; }, []);
 
-  function applyAgreement(action: Action) {
-    const s = ref.current;
-    if (action === 'undo') commit({ ...s, moves: s.moves.slice(0, -1), outcome: undefined, updatedAt: Date.now() });
-    else if (action === 'draw') commit({ ...s, outcome: { winner: null, reason: '双方同意和棋' }, updatedAt: Date.now() });
-    else commit({ ...s, id: requestRef.current!.token, moves: [], outcome: undefined, createdAt: Date.now(), updatedAt: Date.now() });
-    clearRequest();
+  useEffect(() => {
+    const changed = () => { if (!document.fullscreenElement) setFullscreen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) { setFullscreen(false); if (document.fullscreenElement) void document.exitFullscreen().catch(() => {}); } };
+    document.addEventListener('fullscreenchange', changed); document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('fullscreenchange', changed); document.removeEventListener('keydown', escape); };
+  }, []);
+  async function toggleFullscreen() {
+    if (fullscreen) { setFullscreen(false); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); }
+    else { setFullscreen(true); await appRef.current?.requestFullscreen?.().catch(() => {}); }
   }
-  // Handlers always read refs: multiple ordered network messages can arrive before React renders.
-  const messageHandler = useRef<(message: WireMessage) => void>(() => {});
-  messageHandler.current = message => {
-    if (message.type === 'ping' || message.type === 'pong') return;
-    const current = ref.current, currentView = gameView(current);
-    if (message.type === 'hello') {
-      if (hostRef.current || message.session.mode !== 'online' || message.session.id !== linkRef.current?.roomId) throw new Error('收到不匹配的对局');
-      const incoming = message.session;
-      if (current.id === incoming.id) {
-        if (current.kind !== incoming.kind || current.initialFen !== incoming.initialFen || current.player !== opposite(incoming.player)
-          || current.moves.length !== incoming.moves.length || current.moves.some((m, i) => incoming.moves[i] !== m)
-          || JSON.stringify(current.outcome) !== JSON.stringify(incoming.outcome)) throw new Error('重连双方的棋谱不一致，请保留棋谱后另开新局');
-      }
-      commit({ ...incoming, player: opposite(incoming.player) }); setOrientation(opposite(incoming.player)); setDialog(null); setPage('play'); clearRequest(); notify('好友已连接，可以开始对弈'); return;
-    }
-    if (current.mode !== 'online' || message.id !== current.id || message.ply !== current.moves.length || message.before !== currentView.fen) throw new Error('双方局面不一致，请重新连接核对棋谱');
-    if (message.type === 'move') {
-      if (currentView.turn === current.player || currentView.outcome || requestRef.current) throw new Error('好友走棋顺序不正确');
-      const next = playMove(current, message.uci);
-      if (gameView(next).fen !== message.after) throw new Error('收到的棋盘校验未通过');
-      commit(next); playSound();
-    } else if (message.type === 'resign') {
-      if (currentView.outcome) return;
-      clearRequest(); commit({ ...current, outcome: { winner: current.player, reason: '认输' }, updatedAt: Date.now() });
-    } else if (message.type === 'request') {
-      if (requestRef.current || (currentView.outcome && message.action !== 'restart') || (message.action === 'undo' && !current.moves.length)) {
-        linkRef.current?.send({ ...message, type: 'reply', accepted: false }); return;
-      }
-      setPending({ ...message, direction: 'in' });
-    } else if (message.type === 'reply') {
-      const pending = requestRef.current;
-      if (!pending || pending.direction !== 'out' || pending.token !== message.token) throw new Error('收到过期的协商回复');
-      if (message.accepted) { applyAgreement(pending.action); notify(`好友已同意${ACTION_NAMES[pending.action]}`); }
-      else { clearRequest(); notify('好友暂时没有同意，继续对弈吧'); }
-    }
-  };
-  function makeLink(isHost: boolean) {
+  function faceToFace() {
+    if (session.mode !== 'local') { openSetup(session.kind, 'local'); setSettings(s => ({ ...s, face: true, autoFlip: false })); }
+    else { setSettings(s => ({ ...s, face: !s.face, autoFlip: false })); setOrientation('w'); }
+  }
+
+  function makeLink() {
     linkRef.current?.close(); clearRequest();
-    let ice = DEFAULT_ICE;
-    if (iceText.trim()) {
-      const input = JSON.parse(iceText);
-      if (!Array.isArray(input) || input.length > 10 || input.some(i => !i || !i.urls || (typeof i.urls !== 'string' && !Array.isArray(i.urls)))) throw new Error('网络配置格式不正确');
-      ice = input;
-    }
-    const link = new PeerLink(ice); linkRef.current = link; hostRef.current = isHost;
-    link.onState = state => { setLinkState(state); if (state === 'disconnected' || state === 'failed') clearRequest(); };
-    link.onError = error => { setLinkError(error); notify(error); if (/不一致|校验|顺序|匹配|过期/.test(error)) link.close(); };
-    link.onMessage = msg => messageHandler.current(msg);
-    link.onOpen = () => {
-      if (isHost) { link.send({ type: 'hello', session: ref.current }); setDialog(null); notify('好友已连接，可以开始对弈'); }
+    const link = new RoomLink(); linkRef.current = link;
+    let first = true;
+    link.onState = state => { if (linkRef.current === link) { setLinkState(state); if (state === 'disconnected' || state === 'failed') clearRequest(); } };
+    link.onError = error => { if (linkRef.current === link) { setLinkError(error); notify(error); } };
+    link.onVoice = status => { if (linkRef.current === link) setVoice(status); };
+    link.onSnapshot = snapshot => {
+      if (linkRef.current !== link) return;
+      const current = ref.current, next = snapshot.session;
+      const changed = JSON.stringify(current) !== JSON.stringify(next);
+      if (changed) {
+        if (!first) playFeedback(current, next);
+        commit(next);
+      }
+      if (first) { setOrientation(next.player); setPage('play'); setOnlineTab('host'); if (!next.moves.length && !gameView(next).outcome) playEvent('game_start', next.kind); }
+      first = false; setRoomCode(snapshot.code); setPeerMic(snapshot.peerMic); setLinkError('');
+      const pending = snapshot.pending;
+      if (pending?.action === 'draw' && pending.token !== requestRef.current?.token) playEvent('draw_offer', next.kind);
+      if (pending) setPending({ ...pending, direction: pending.by === snapshot.role ? 'out' : 'in', id: next.id, ply: next.moves.length, before: gameView(next).fen });
+      else clearRequest();
+      if (snapshot.peerOnline) setDialog(currentDialog => currentDialog === 'online' ? null : currentDialog);
+      try { const url = new URL(location.href); url.searchParams.set('room', snapshot.code); window.history.replaceState(null, '', url); } catch { /* optional */ }
     };
     return link;
   }
-  async function createInvite() {
-    setLinkBusy(true); setLinkError(''); setInvite(''); setAnswer('');
-    try {
-      if (ref.current.mode !== 'online') throw new Error('请先选择好友联机模式');
-      const link = makeLink(true); setInvite(await link.invite(ref.current.id));
-    } catch (e) { setLinkError(getError(e)); } finally { setLinkBusy(false); }
+  async function createRoom(next = ref.current) {
+    if (linkBusy) return;
+    setLinkBusy(true); setLinkError(''); setRoomCode('');
+    if (next.mode !== 'online' || next.moves.length || next.outcome) { next = createSession(next.kind, 'online', next.level, next.player); commit(next); setOrientation(next.player); }
+    const link = makeLink();
+    try { const code = await link.create(next); if (linkRef.current === link) setRoomCode(code); }
+    catch (e) { if (linkRef.current === link) { setLinkError(getError(e)); link.close(); } }
+    finally { if (linkRef.current === link) setLinkBusy(false); }
   }
-  async function acceptInvite() {
-    setLinkBusy(true); setLinkError(''); setAnswer('');
-    try { const link = makeLink(false); setAnswer(await link.answer(codeInput)); }
-    catch (e) { setLinkError(getError(e)); } finally { setLinkBusy(false); }
-  }
-  async function finishConnect() {
+  async function joinRoom(raw = codeInput) {
+    if (linkBusy) return;
+    try { roomCodeFromInput(raw); } catch (e) { setLinkError(getError(e)); return; }
     setLinkBusy(true); setLinkError('');
-    try { if (!hostRef.current || !linkRef.current) throw new Error('请先生成邀请连接码'); await linkRef.current.finish(codeInput); }
-    catch (e) { setLinkError(getError(e)); } finally { setLinkBusy(false); }
+    const link = makeLink();
+    try { const code = await link.join(raw); if (linkRef.current === link) setRoomCode(code); }
+    catch (e) { if (linkRef.current === link) { setLinkError(getError(e)); link.close(); } }
+    finally { if (linkRef.current === link) setLinkBusy(false); }
   }
+  function leaveRoom() {
+    linkRef.current?.close(); linkRef.current = null; setRoomCode(''); setPeerMic(false); clearRequest(); setDialog(null);
+    try { localStorage.removeItem('yijian-last-room'); const url = new URL(location.href); url.searchParams.delete('room'); window.history.replaceState(null, '', url); } catch { /* optional */ }
+    commit(createSession(ref.current.kind, 'ai')); setOrientation('w'); notify('已离开房间，麦克风已关闭，棋谱已保存在本机');
+  }
+  useEffect(() => {
+    if (!loaded || roomStartup.current) return;
+    roomStartup.current = true;
+    const code = new URLSearchParams(location.search).get('room');
+    if (code) {
+      setOnlineTab('guest'); setCodeInput(code); setDialog('online');
+      try { if (localStorage.getItem('yijian-room-' + code)) void joinRoom(code); } catch { /* manual join remains available */ }
+    } else if (ref.current.mode === 'online') {
+      try { const saved = localStorage.getItem('yijian-last-room'); if (saved) { setCodeInput(saved); void joinRoom(saved); } } catch { /* optional recovery */ }
+    }
+  }, [loaded]);
   function openSetup(kind = session.kind, mode = session.mode) {
     setSetupKind(kind); setSetupMode(mode); setSetupLevel(session.level); setSetupSide(session.player); setDialog('setup');
   }
@@ -213,36 +221,43 @@ export default function App() {
     const run = () => {
       hintController.current?.abort(); linkRef.current?.close(); linkRef.current = null; clearRequest();
       const side = setupSide === 'random' ? (Math.random() < .5 ? 'w' : 'b') : setupSide;
-      commit(createSession(setupKind, setupMode, setupLevel, side)); setOrientation(setupMode === 'local' ? 'w' : side);
-      setInvite(''); setAnswer(''); setCodeInput(''); setLinkError(''); setPage('play'); setDialog(setupMode === 'online' ? 'online' : null); setOnlineTab('host');
+      const restarting = ref.current.kind === setupKind && (ref.current.moves.length > 0 || !!gameView(ref.current).outcome);
+      const next = createSession(setupKind, setupMode, setupLevel, side);
+      soundController().stopVoice();
+      commit(next);
+      if (setupMode !== 'online') playEvent(restarting && setupKind === 'xiangqi' ? 'restart' : 'game_start', setupKind); setOrientation(setupMode === 'local' ? 'w' : side); setRoomCode(''); setPeerMic(false);
+      setCodeInput(''); setLinkError(''); setPage('play'); setDialog(setupMode === 'online' ? 'online' : null); setOnlineTab('host');
+      try { localStorage.removeItem('yijian-last-room'); const url = new URL(location.href); url.searchParams.delete('room'); window.history.replaceState(null, '', url); } catch { /* optional */ }
+      if (setupMode === 'online') void createRoom(next);
     };
-    if (session.mode === 'online' && linkState === 'connected') {
+    if (roomCode) {
       setConfirm({ title: '离开当前联机对局？', text: '好友会看到连接中断。当前棋谱会保存在本机。', run: () => { run(); setConfirm(null); } });
     } else run();
   }
   function chooseMove(from: number, to: number, promotionType?: string) {
     if (busy) return;
     const choices = live.legal.filter(m => m.from === from && m.to === to);
-    if (!choices.length) { setSelected(null); return; }
+    if (!choices.length) { playEvent(invalidMoveSound(ref.current, from, to)); setSelected(null); return; }
     if (choices.length > 1 && !promotionType) { setPromotion({ from, to }); return; }
     const move = choices.find(m => !promotionType || m.promotion === promotionType)!;
     try {
       const next = playMove(ref.current, move.uci);
       if (session.mode === 'online') linkRef.current!.send({ type: 'move', id: session.id, ply: session.moves.length, before: live.fen, uci: move.uci, after: gameView(next).fen });
-      commit(next); playSound();
+      else { commit(next); playFeedback(session, next); }
     } catch (e) { notify(getError(e)); }
   }
   function selectSquare(square: number) {
     if (busy) return;
-    if (selected === square) { setSelected(null); return; }
-    if (selected !== null && live.legal.some(m => m.from === selected && m.to === square)) { chooseMove(selected, square); return; }
-    setSelected(live.board[square]?.side === live.turn ? square : null);
+    if (selected === square) { playEvent('cancel_select'); setSelected(null); return; }
+    if (selected !== null && live.board[square]?.side !== live.turn) { chooseMove(selected, square); return; }
+    if (live.board[square]?.side === live.turn) { playEvent('select'); setSelected(square); } else setSelected(null);
   }
   function undo() {
     if (session.mode === 'online') { ask('undo'); return; }
     hintController.current?.abort();
     const count = session.mode === 'ai' && live.turn === session.player && session.moves.length >= 2 ? 2 : 1;
-    commit({ ...session, moves: session.moves.slice(0, Math.max(0, session.moves.length - count)), outcome: undefined, updatedAt: Date.now() });
+    const next = { ...session, moves: session.moves.slice(0, Math.max(0, session.moves.length - count)), outcome: undefined, updatedAt: Date.now() };
+    commit(next); playFeedback(session, next);
   }
   async function giveHint() {
     if (busy || session.mode !== 'ai') return;
@@ -260,14 +275,13 @@ export default function App() {
     if (!linkRef.current?.connected || linkState !== 'connected') { setDialog('online'); return; }
     if (requestRef.current) return;
     const r: Request = { direction: 'out', token: crypto.randomUUID(), action, id: session.id, ply: session.moves.length, before: live.fen };
-    try { linkRef.current.send({ ...r, type: 'request' }); setPending(r); }
+    try { linkRef.current.send({ type: 'request', token: r.token, action, id: r.id, ply: r.ply, before: r.before }); }
     catch (e) { notify(getError(e)); }
   }
   function reply(accepted: boolean) {
     const r = requestRef.current; if (!r) return;
     try {
       linkRef.current!.send({ type: 'reply', id: r.id, token: r.token, accepted, before: r.before, ply: r.ply });
-      if (accepted) applyAgreement(r.action); else clearRequest();
     } catch (e) { clearRequest(); notify(getError(e)); }
   }
   function resign() {
@@ -275,11 +289,12 @@ export default function App() {
     setConfirm({ title: '确认认输？', text: `${sideName(session.kind, opposite(loser))}将获得本局胜利，棋谱会自动保存。`, run: () => {
       try {
         if (session.mode === 'online') linkRef.current!.send({ type: 'resign', id: session.id, ply: session.moves.length, before: live.fen });
-        commit({ ...session, outcome: { winner: opposite(loser), reason: '认输' }, updatedAt: Date.now() }); clearRequest(); setConfirm(null);
+        else { const next = { ...session, outcome: { winner: opposite(loser), reason: '认输' }, updatedAt: Date.now() }; commit(next); playFeedback(session, next); }
+        clearRequest(); setConfirm(null);
       } catch (e) { notify(getError(e)); }
     } });
   }
-  async function copy(value: string) { try { await navigator.clipboard.writeText(value); notify('已复制，发送给好友即可'); } catch { notify('复制失败，请长按连接码手动复制'); } }
+  async function copy(value: string) { try { await navigator.clipboard.writeText(value); notify('已复制，发送给好友即可'); } catch { notify('复制失败，请长按房间码或邀请链接手动复制'); } }
   function download(format: 'json' | 'pgn') {
     const data = format === 'pgn' ? exportPgn(session) : JSON.stringify(session, null, 2);
     const url = URL.createObjectURL(new Blob([data], { type: format === 'pgn' ? 'application/x-chess-pgn' : 'application/json' }));
@@ -291,18 +306,18 @@ export default function App() {
     try {
       const text = await file.text(); const imported = file.name.toLowerCase().endsWith('.pgn') ? importPgn(text) : validateSession(JSON.parse(text));
       const s = { ...imported, id: crypto.randomUUID(), mode: 'local' as const, updatedAt: Date.now() };
-      if (session.mode === 'online' && linkState === 'connected') throw new Error('请先结束当前联机对局，再导入棋谱');
+      if (roomCode) throw new Error('请先离开当前房间，再导入棋谱');
       linkRef.current?.close(); commit(s); setOrientation('w'); setPage('play'); notify('棋谱已导入，当前为双人同屏模式');
     } catch (e) { notify(`导入失败：${getError(e)}`); }
     finally { if (importInput.current) importInput.current.value = ''; }
   }
   function openHistory(s: Session) {
-    if (session.mode === 'online' && linkState === 'connected') { notify('请先结束当前联机对局，再打开其他棋谱'); return; }
+    if (roomCode) { notify('请先离开当前房间，再打开其他棋谱'); return; }
     linkRef.current?.close(); commit(s); setOrientation(s.mode === 'local' ? 'w' : s.player); setReplay(s.moves.length); setPage('play');
   }
   const status = replay !== null ? `回放 · 第 ${Math.ceil(replay / 2)} 回合` : live.outcome ? outcomeText(session.kind, live.outcome)
     : session.mode === 'online' && linkState !== 'connected' ? LINK_NAMES[linkState]
-    : hintBusy ? '正在寻找好棋…' : engineError ? 'AI 暂时未就绪' : engine ? engine.phase === 'loading' ? '正在准备 AI 引擎…' : 'AI 正在思考…'
+    : hintBusy ? '正在寻找好棋…' : aiWaiting ? 'AI 正在准备落子…' : engineError ? 'AI 暂时未就绪' : engine ? engine.phase === 'loading' ? '正在准备 AI 引擎…' : 'AI 正在思考…'
     : session.mode === 'local' ? `轮到${sideName(session.kind, live.turn)}走棋` : live.turn === session.player ? '轮到你走棋' : session.mode === 'online' ? '轮到好友走棋' : '轮到 AI 走棋';
   function playerName(side: Side) {
     if (session.mode === 'local') return sideName(session.kind, side) + '棋手';
@@ -317,7 +332,12 @@ export default function App() {
     </div>;
   }
 
-  return <div className="app-shell">
+  const inviteUrl = roomCode ? invitationUrl(roomCode, location.origin) : '';
+  const roomControls = { code: roomCode, inviteUrl, state: linkState, voice, peerMic, onCopy: (value: string) => void copy(value),
+    onMicrophone: () => { if (voice.microphone === 'off') void linkRef.current?.enableMicrophone(); else linkRef.current?.disableMicrophone(); },
+    onPlayback: () => { void linkRef.current?.playRemote(); }, onRetryVoice: () => linkRef.current?.retryVoice(),
+    onLeave: () => setConfirm({ title: '离开好友房间？', text: '麦克风会立即关闭。棋谱已保存在本机，仍可通过原房间码重新进入。', run: () => { leaveRoom(); setConfirm(null); } }) };
+  return <div ref={appRef} className="app-shell" onPointerDown={() => soundController().unlock()} onClick={() => soundController().unlock()} onKeyDown={() => soundController().unlock()}>
     <header className="app-header">
       <button className="brand" onClick={() => setPage('play')} aria-label="弈间首页"><span className="brand-symbol">弈</span><span className="brand-type">弈间<small>YIJIAN · CHESS ROOM</small></span></button>
       <nav className="top-nav" aria-label="主导航"><button className={page === 'play' ? 'active' : ''} onClick={() => setPage('play')}><Swords size={17} />对弈</button><button className={page === 'history' ? 'active' : ''} onClick={() => setPage('history')}><BookOpen size={17} />我的棋谱</button></nav>
@@ -326,23 +346,26 @@ export default function App() {
     <main className="main-content">
       {page === 'play' ? <>
         <div className="page-heading"><div><div className="eyebrow">一方棋盘，两种天地</div><h1>落子，见招。</h1><p>和 AI 切磋，也和朋友下一盘。</p></div><div className="heading-actions"><button className="text-button" onClick={() => setDialog('rules')}><CircleHelp size={17} />玩法说明</button><button className="primary-button" onClick={() => openSetup()}><Plus size={18} />新建对局</button></div></div>
-        <div className="game-toolbar"><div className="kind-tabs" role="group" aria-label="选择棋种">{(['xiangqi', 'chess'] as Kind[]).map(kind => <button key={kind} className={session.kind === kind ? 'active' : ''} onClick={() => { if (kind !== session.kind) openSetup(kind); }}>{kind === 'xiangqi' ? <span className="tab-glyph">象</span> : <span className="tab-chess"><ChessPiece type="n" side={session.kind === kind ? 'w' : 'b'} /></span>}{KIND_NAMES[kind]}</button>)}</div><div className="toolbar-right"><button className="mode-pill" onClick={() => openSetup()}>{session.mode === 'ai' ? <Sparkles size={15} /> : session.mode === 'local' ? <Users size={15} /> : <Link2 size={15} />}{MODE_NAMES[session.mode]}<ChevronDown size={14} /></button><button className="icon-button landscape-tools" aria-label="打开棋桌菜单" onClick={() => setDialog('settings')}><MoreHorizontal size={19} /></button></div></div>
+        <div className="game-toolbar"><div className="kind-tabs" role="group" aria-label="选择棋种">{(['xiangqi', 'chess'] as Kind[]).map(kind => <button key={kind} className={session.kind === kind ? 'active' : ''} onClick={() => { if (kind !== session.kind) openSetup(kind); }}>{kind === 'xiangqi' ? <span className="tab-glyph">象</span> : <span className="tab-chess"><ChessPiece type="n" side={session.kind === kind ? 'w' : 'b'} /></span>}{KIND_NAMES[kind]}</button>)}</div><div className="toolbar-right"><button className="join-room-button" onClick={() => { setOnlineTab(roomCode ? 'host' : 'guest'); setLinkError(''); setDialog('online'); }}><Link2 size={16} />{roomCode ? '我的房间' : '加入房间'}</button><button className="mode-pill" onClick={() => openSetup()}>{session.mode === 'ai' ? <Sparkles size={15} /> : session.mode === 'local' ? <Users size={15} /> : <Link2 size={15} />}{MODE_NAMES[session.mode]}<ChevronDown size={14} /></button><button className="icon-button landscape-tools" aria-label="打开棋桌菜单" onClick={() => setDialog('settings')}><MoreHorizontal size={19} /></button></div></div>
         <div className="play-layout">
-          <section className="table-section" aria-label="对弈棋桌">
+          <section className={`table-section ${fullscreen ? 'fullscreen-table' : ''} ${session.mode === 'local' && settings.face ? 'face-table' : ''}`} aria-label="对弈棋桌">
+            <div className="table-display-controls"><div><button className={session.mode === 'local' && settings.face ? 'active' : ''} aria-pressed={session.mode === 'local' && settings.face} onClick={faceToFace}><Users size={15} />面对面对战</button><button onClick={() => void toggleFullscreen()} aria-label={fullscreen ? '退出全屏对战' : '全屏对战'}>{fullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}{fullscreen ? '退出全屏' : '全屏'}</button></div></div>
+            {fullscreen && <div className="fullscreen-actions"><button disabled={!session.moves.length || replay !== null || !!request || !onlineReady} onClick={undo}><RotateCcw size={14} />悔棋</button><button disabled={busy || session.mode !== 'ai'} onClick={giveHint}><Lightbulb size={14} />提示</button><button onClick={() => setDialog('settings')}><Settings2 size={14} />设置</button>{session.mode === 'online' && <button onClick={() => { setOnlineTab('host'); setDialog('online'); }}><Link2 size={14} />房间与语音</button>}{replay !== null && <button onClick={() => setReplay(null)}>返回对局</button>}</div>}
             <div className="chess-table">
               {playerRow(opposite(displayOrientation), true)}
-              <Board kind={session.kind} view={view} orientation={displayOrientation} selected={selected} onSquare={selectSquare} onDrag={(from, to) => chooseMove(from, to)} hints={settings.hints} disabled={busy} faceToFace={settings.face && session.mode === 'local'} hint={hint} />
+              <Board key={session.id} kind={session.kind} view={view} moveDetails={moveDetails} replayToken={moveReplay} animation={settings.animation} orientation={displayOrientation} selected={selected} onSquare={selectSquare} onDrag={(from, to) => chooseMove(from, to)} hints={settings.hints} disabled={busy} faceToFace={settings.face && session.mode === 'local'} hint={hint} />
               {playerRow(displayOrientation, false)}
             </div>
-            <div className="table-bottom"><span><Monitor size={14} />{session.mode === 'local' ? '同屏轮流落子' : session.mode === 'online' ? '点对点加密连接' : 'AI 在本机计算'}</span><button onClick={() => { setOrientation(opposite(orientation)); setSelected(null); }}><ArrowLeftRight size={15} />翻转棋盘</button></div>
+            <div className="table-bottom"><span><Monitor size={14} />{session.mode === 'local' ? '同屏轮流落子' : session.mode === 'online' ? '好友房间 · 实时同步' : 'AI 在本机计算'}</span><div className="table-view-actions">{view.lastMove && <button onClick={() => { setMoveReplay(n => n + 1); setSelected(null); setSettings(s => ({ ...s, animation: true })); }}><History size={15} />重播上一步</button>}<button onClick={() => { setOrientation(opposite(orientation)); setSelected(null); }}><ArrowLeftRight size={15} />翻转棋盘</button></div></div>
           </section>
           <aside className="game-sidebar">
-            <section className="status-card"><div className="card-label">当前对局<span className="quiet-tag">{session.kind === 'xiangqi' ? '红先黑后' : '白先黑后'}</span></div><div className={`status-title ${live.outcome ? 'finished-title' : ''}`}>{engine || hintBusy ? <LoaderCircle size={21} className="spin" /> : session.mode === 'online' && linkState !== 'connected' ? <WifiOff size={21} /> : live.outcome ? <Flag size={21} /> : <span className="status-token" />}{status}</div><p>{replay !== null ? '正在查看棋谱，返回当前对局后可继续。' : live.outcome ? `${live.outcome.reason} · 棋谱已在本机自动保存` : live.inCheck ? `${sideName(session.kind, live.turn)}被将军，请先解除将军。` : engine?.depth ? `正在搜索第 ${engine.depth} 层，请稍候` : session.mode === 'online' ? linkState === 'connected' ? '好友对弈中，每一步都会由双方校验。' : '交换邀请与应答连接码，和好友一起开局。' : '点击棋子，再点击落点；也可以拖动走棋。'}</p>
+            {session.mode === 'online' && roomCode && <RoomControls {...roomControls} />}
+            <section className="status-card"><div className="card-label">当前对局<span className="quiet-tag">{session.kind === 'xiangqi' ? '红先黑后' : '白先黑后'}</span></div><div className={`status-title ${live.outcome ? 'finished-title' : ''}`}>{engine || hintBusy ? <LoaderCircle size={21} className="spin" /> : session.mode === 'online' && linkState !== 'connected' ? <WifiOff size={21} /> : live.outcome ? <Flag size={21} /> : <span className="status-token" />}{status}</div><p>{replay !== null ? '正在查看棋谱，返回当前对局后可继续。' : live.outcome ? `${live.outcome.reason} · 棋谱已在本机自动保存` : live.inCheck ? `${sideName(session.kind, live.turn)}被将军，请先解除将军。` : aiWaiting ? '按设置的出棋节奏稍候，留点时间观察棋盘。' : engine?.depth ? `正在搜索第 ${engine.depth} 层，请稍候` : session.mode === 'online' ? linkState === 'connected' ? '好友对弈中，每一步都会由双方校验。' : '发送邀请链接，或让好友输入 6 位房间码。' : '点击棋子，再点击落点；也可以拖动走棋。'}</p>
               {engineError && <div className="inline-error">{engineError}<button onClick={() => { setEngineError(''); setRetry(n => n + 1); }}>重试 AI</button></div>}
-              {session.mode === 'online' && linkState !== 'connected' && <button className="primary-button full" onClick={() => setDialog('online')}><Link2 size={17} />{linkState === 'idle' ? '连接好友' : '重新连接'}</button>}
+              {session.mode === 'online' && linkState !== 'connected' && <button className="primary-button full" onClick={() => setDialog('online')}><Link2 size={17} />{roomCode ? '查看房间 / 重新加入' : '创建或加入房间'}</button>}
               {request?.direction === 'out' && <div className="request-note"><LoaderCircle size={16} className="spin" />等待好友回应{ACTION_NAMES[request.action]}…</div>}
               {live.outcome && <button className="primary-button full" onClick={() => session.mode === 'online' ? ask('restart') : openSetup()}><RotateCcw size={16} />再来一局</button>}
-              <div className="game-metrics"><div><span>回合</span><strong>{Math.floor(session.moves.length / 2) + 1}<small> / 无时限</small></strong></div><div><span>对战模式</span><strong>{session.mode === 'ai' ? LEVEL_NAMES[session.level - 1] + ' AI' : session.mode === 'online' ? '好友直连' : '双人同屏'}</strong></div></div>
+              <div className="game-metrics"><div><span>回合</span><strong>{Math.floor(session.moves.length / 2) + 1}<small> / 无时限</small></strong></div><div><span>对战模式</span><strong>{session.mode === 'ai' ? LEVEL_NAMES[session.level - 1] + ' AI' : session.mode === 'online' ? '好友房间' : '双人同屏'}</strong></div></div>
             </section>
             <section className="action-card" aria-label="对局操作"><button onClick={undo} disabled={!session.moves.length || replay !== null || !!request || (session.mode === 'online' && !onlineReady)}><RotateCcw size={19} /><span>悔棋</span></button><button onClick={giveHint} disabled={busy || session.mode !== 'ai'}><Lightbulb size={19} /><span>{hintBusy ? '思考中' : '提示'}</span></button><button onClick={() => setOrientation(opposite(orientation))}><ArrowLeftRight size={19} /><span>翻转</span></button><button onClick={resign} disabled={!!live.outcome || replay !== null || !!request || !onlineReady}><Flag size={19} /><span>认输</span></button></section>
             {session.mode === 'online' && <button className="secondary-button full draw-button" onClick={() => ask('draw')} disabled={!!live.outcome || !!request || !onlineReady}><Handshake size={17} />向好友求和</button>}
@@ -364,19 +387,27 @@ export default function App() {
 
     {dialog === 'setup' && <Modal title="开启一盘好棋" eyebrow="新的对局" onClose={() => setDialog(null)}>
       <div className="setup-kind">{(['xiangqi', 'chess'] as Kind[]).map(k => <button className={setupKind === k ? 'selected-option' : ''} key={k} onClick={() => setSetupKind(k)}><span className={`setup-glyph ${k}`}>{k === 'xiangqi' ? '象' : <ChessPiece type="n" side="b" />}</span><strong>{KIND_NAMES[k]}</strong><small>{k === 'xiangqi' ? '楚河汉界，运筹帷幄' : '黑白之间，步步为营'}</small>{setupKind === k && <Check size={16} className="option-check" />}</button>)}</div>
-      <label className="field-label">选择对手</label><div className="mode-options">{(['ai', 'local', 'online'] as Mode[]).map(mode => <button key={mode} className={setupMode === mode ? 'selected-option' : ''} onClick={() => setSetupMode(mode)}>{mode === 'ai' ? <Sparkles size={20} /> : mode === 'local' ? <Users size={20} /> : <Link2 size={20} />}<strong>{MODE_NAMES[mode]}</strong><small>{mode === 'ai' ? '随时切磋' : mode === 'local' ? '共用一台设备' : '连接码直连'}</small></button>)}</div>
+      <label className="field-label">选择对手</label><div className="mode-options">{(['ai', 'local', 'online'] as Mode[]).map(mode => <button key={mode} className={setupMode === mode ? 'selected-option' : ''} onClick={() => setSetupMode(mode)}>{mode === 'ai' ? <Sparkles size={20} /> : mode === 'local' ? <Users size={20} /> : <Link2 size={20} />}<strong>{MODE_NAMES[mode]}</strong><small>{mode === 'ai' ? '随时切磋' : mode === 'local' ? '共用一台设备' : '6 位码 · 语音聊天'}</small></button>)}</div>
+      {setupMode === 'local' && <Toggle label="面对面对坐" detail="两人坐在设备两侧，上方棋子朝向对面的棋手" checked={settings.face} onChange={v => setSettings(s => ({ ...s, face: v, autoFlip: false }))} />}
       {setupMode === 'ai' && <><label className="field-label">AI 难度<span>{setupKind === 'xiangqi' ? 'Pikafish' : 'Stockfish'} 引擎</span></label><div className="level-options">{LEVEL_NAMES.map((name, i) => <button key={name} className={setupLevel === i + 1 ? 'selected-option' : ''} onClick={() => setSetupLevel((i + 1) as Level)}><span className="level-bars">{Array.from({ length: 5 }, (_, j) => <i className={j <= i ? 'filled' : ''} key={j} />)}</span>{name}</button>)}</div><p className="field-help">{['先熟悉走法，慢慢找到棋感。', '轻松切磋，允许你从容布局。', '认真思考，适合日常练习。', '更深入的计算，考验你的应对。', '开放最高强度，每步最多思考约 3 秒。'][setupLevel - 1]}</p></>}
       {setupMode !== 'local' && <><label className="field-label">你的执子</label><div className="side-options">{(['w', 'b', 'random'] as const).map(side => <button key={side} className={setupSide === side ? 'selected-option' : ''} onClick={() => setSetupSide(side)}>{side === 'random' ? <ArrowLeftRight size={17} /> : <span className={`side-dot ${side === 'w' && setupKind === 'xiangqi' ? 'red-side' : side === 'w' ? 'white-side' : 'black-side'}`} />}{side === 'random' ? '随机' : sideName(setupKind, side) + (side === 'w' ? '先手' : '后手')}</button>)}</div></>}
-      {setupMode === 'online' && <p className="info-box"><Link2 size={17} />创建后把邀请连接码发给好友，再粘贴好友的应答码。无需注册或游戏服务器。</p>}
-      <div className="modal-actions"><button className="secondary-button" onClick={() => setDialog(null)}>取消</button><button className="primary-button" onClick={beginSession}>{setupMode === 'online' ? <Link2 size={17} /> : <Play size={17} />}{setupMode === 'online' ? '准备联机' : '开始对弈'}</button></div>
+      {setupMode === 'online' && <p className="info-box"><Link2 size={17} />创建房间后，发送完整邀请链接或 6 位数字房间码。好友进入即可对弈，也可手动开启麦克风聊天。</p>}
+      <div className="modal-actions"><button className="secondary-button" onClick={() => setDialog(null)}>取消</button><button className="primary-button" onClick={beginSession}>{setupMode === 'online' ? <Link2 size={17} /> : <Play size={17} />}{setupMode === 'online' ? '创建房间' : '开始对弈'}</button></div>
     </Modal>}
 
     {dialog === 'settings' && <Modal title="让棋桌更合心意" eyebrow="偏好设置" onClose={() => setDialog(null)}>
+      <div className="ai-delay-setting"><label htmlFor="ai-move-delay" className="field-label">AI 出棋延迟</label><select id="ai-move-delay" value={settings.aiDelay} onChange={e => setSettings(s => ({ ...s, aiDelay: normalizeAiDelay(e.target.value) }))}>{AI_DELAY_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select><p className="field-help">给你留出观察棋盘的时间，适用于两种棋的所有 AI 难度。若 AI 思考超过设定时间，会在准备好后落子。</p></div>
       <Toggle label="合法落点提示" detail="选中棋子后，显示可以到达的位置" checked={settings.hints} onChange={v => setSettings(s => ({ ...s, hints: v }))} />
-      <Toggle label="走棋音效" detail="落子时播放轻柔提示音" checked={settings.sound} onChange={v => setSettings(s => ({ ...s, sound: v }))} />
-      <Toggle label="界面动效" detail="棋子选中、按钮和卡片的过渡效果" checked={settings.animation} onChange={v => setSettings(s => ({ ...s, animation: v }))} />
+      <Toggle label="棋子拟音" detail="使用音效包里的落子、吃子和操作拟音" checked={settings.sound} onChange={v => { soundController().stopVoice(); setSettings(s => ({ ...s, sound: v })); }} />
+      <Toggle label="趣味中文喊话" detail="按棋子和场景随机播放你的音效包，不朗读坐标" checked={settings.voice} onChange={v => { setSettings(s => ({ ...s, voice: v })); if (!v) soundController().stopVoice(); }} />
+      <div className="sound-sampler"><label htmlFor="sound-event" className="field-label">音效试听 · {KIND_NAMES[session.kind]}</label>
+        <select id="sound-event" value={AUDIO_CATALOG[session.kind][sampleEvent] ? sampleEvent : 'place'} onChange={e => { setSampleEvent(e.target.value); setSampleText(''); }}>{Object.entries(AUDIO_CATALOG[session.kind]).map(([event, value]) => <option key={event} value={event}>{value.name}</option>)}</select>
+        <button className="secondary-button full sound-preview" onClick={() => { const clip = soundController().preview(settings, session.kind, AUDIO_CATALOG[session.kind][sampleEvent] ? sampleEvent : 'place'); if (clip) setSampleText(clip.text); }} disabled={!settings.sound && !settings.voice}><Volume2 size={16} />试听 · 再点换个备用音效</button>
+        {sampleText && <p className="field-help" role="status">本次试听：{settings.voice ? sampleText : '纯拟音'} · {soundStatus || '等待播放'}</p>}
+      </div>
+      <Toggle label="界面动效" detail="棋子滑动、落子光圈与界面过渡效果" checked={settings.animation} onChange={v => setSettings(s => ({ ...s, animation: v }))} />
       <Toggle label="深色模式" detail="适合夜间使用的深色棋室" checked={settings.dark} onChange={v => setSettings(s => ({ ...s, dark: v }))} />
-      <div className="offline-prep"><strong>离线对弈</strong><p>一次准备两种 AI 及页面资源。校验和引擎自检完成后，可断网重新打开本站下棋。</p><button className="secondary-button full" disabled={offlineState === 'loading' || engine !== null || hintBusy} onClick={async () => {
+      <div className="offline-prep"><strong>离线对弈</strong><p>一次准备两种 AI、页面与趣味音效。校验和引擎自检完成后，可断网重新打开本站下棋。</p><button className="secondary-button full" disabled={offlineState === 'loading' || engine !== null || hintBusy} onClick={async () => {
         setOfflineState('loading'); setOfflineNote('正在准备离线资源…');
         try { await prepareOffline(setOfflineNote); setOfflineState('ready'); setOfflineNote('离线就绪：两种 AI 已校验并通过自检。浏览器清理缓存后需要重新准备。'); }
         catch (e) { setOfflineState('error'); setOfflineNote(getError(e)); }
@@ -387,29 +418,28 @@ export default function App() {
       <p className="field-help">设置与棋谱保存在此浏览器。清除浏览器数据会移除这些记录，请及时导出重要棋谱。</p>
     </Modal>}
 
-    {dialog === 'online' && <Modal title="和好友连一盘" eyebrow="好友直连" onClose={() => setDialog(null)} wide>
-      <div className="online-status"><span className={linkState === 'connected' ? 'connected-dot' : 'offline-dot'} />{LINK_NAMES[linkState]}<span>无需账号 · 走棋直接传给好友</span></div>
-      <div className="connection-tabs"><button className={onlineTab === 'host' ? 'active' : ''} onClick={() => { setOnlineTab('host'); setCodeInput(''); setLinkError(''); }}>我来邀请</button><button className={onlineTab === 'guest' ? 'active' : ''} onClick={() => { setOnlineTab('guest'); setCodeInput(''); setLinkError(''); }}>加入好友</button></div>
-      {onlineTab === 'host' ? <>
-        <div className="connection-step"><span className="step-number">1</span><div><h3>生成邀请，发送给好友</h3><p>连接码较长，请完整复制。双方保持本页面打开。</p></div></div>
-        {session.mode !== 'online' ? <button className="primary-button full" onClick={() => openSetup(session.kind, 'online')}>先创建联机对局</button> : <button className="secondary-button full" disabled={linkBusy || linkState === 'connected'} onClick={createInvite}>{linkBusy ? <LoaderCircle size={16} className="spin" /> : <Link2 size={16} />}{invite ? '重新生成邀请连接码' : '生成邀请连接码'}</button>}
-        {invite && <div className="code-output"><textarea aria-label="邀请连接码" readOnly value={invite} rows={3} /><button className="secondary-button" onClick={() => copy(invite)}><Copy size={15} />复制邀请连接码</button></div>}
-        <div className="connection-step"><span className="step-number">2</span><div><h3>粘贴好友发回的应答码</h3><p>好友选择“加入好友”，粘贴邀请后会生成应答码。</p></div></div>
-        <textarea className="code-input" aria-label="好友的应答码" placeholder="在这里粘贴好友发回的 YJ1. 应答码" rows={3} value={codeInput} onChange={e => setCodeInput(e.target.value)} maxLength={128_000} />
-        <button className="primary-button full" onClick={finishConnect} disabled={!invite || !codeInput.trim() || linkBusy || linkState === 'connected'}><Wifi size={17} />完成连接</button>
-      </> : <>
-        <div className="connection-step"><span className="step-number">1</span><div><h3>粘贴好友的邀请连接码</h3><p>棋种和执子将使用邀请方的对局设置。</p></div></div>
-        <textarea className="code-input" aria-label="好友的邀请连接码" placeholder="在这里粘贴好友发来的 YJ1. 邀请连接码" rows={3} value={codeInput} onChange={e => setCodeInput(e.target.value)} maxLength={128_000} />
-        <button className="primary-button full" onClick={acceptInvite} disabled={!codeInput.trim() || linkBusy || linkState === 'connected'}>{linkBusy ? <LoaderCircle size={17} className="spin" /> : <Link2 size={17} />}生成应答连接码</button>
-        {answer && <><div className="connection-step"><span className="step-number">2</span><div><h3>把应答码发回，等待好友连接</h3><p>好友粘贴应答码后，双方会自动进入棋桌。</p></div></div><div className="code-output"><textarea aria-label="应答连接码" readOnly value={answer} rows={3} /><button className="secondary-button" onClick={() => copy(answer)}><Copy size={15} />复制应答连接码</button></div></>}
-      </>}
-      {linkError && <p className="inline-error">{linkError}</p>}
-      {(linkState === 'failed' || linkState === 'disconnected') && <p className="inline-error">请双方重新交换连接码。移动网络或公司网络可能限制直连，可换用 Wi-Fi，或在高级连接选项中配置中继。</p>}
-      <details className="network-options" open={advanced} onToggle={e => setAdvanced(e.currentTarget.open)}><summary>高级连接选项</summary><p>默认使用 Cloudflare STUN 协助直连。可填入自备的 STUN / TURN 配置；中继凭据仅在当前页面使用，不会保存。不要填写 Cloudflare API Token。</p><textarea aria-label="自定义 ICE 服务器" placeholder={'[{"urls":"stun:stun.cloudflare.com:3478"}]'} rows={3} value={iceText} onChange={e => setIceText(e.target.value)} /><p>直连不需要摄像头和麦克风权限。网络切换或刷新后，需要重新交换连接码；重新连接同一对局时双方棋谱必须一致。</p></details>
+    {dialog === 'online' && <Modal title="和好友下一盘" eyebrow="好友房间" onClose={() => setDialog(null)}>
+      <div className="connection-tabs"><button className={onlineTab === 'host' ? 'active' : ''} onClick={() => { setOnlineTab('host'); setLinkError(''); }}>{roomCode ? '我的房间' : '创建房间'}</button><button className={onlineTab === 'guest' ? 'active' : ''} onClick={() => { setOnlineTab('guest'); setLinkError(''); }}>加入房间</button></div>
+      {onlineTab === 'host' ? roomCode ? <>
+        <RoomControls {...roomControls} />
+        {(linkState === 'failed' || linkState === 'disconnected') && <button className="primary-button full" disabled={linkBusy} onClick={() => void joinRoom(roomCode)}>重新加入房间</button>}
+        <label className="field-label" htmlFor="invitation-url">完整邀请链接</label>
+        <input id="invitation-url" className="invite-url-input" readOnly value={inviteUrl} onFocus={e => e.currentTarget.select()} />
+        <p className="field-help">发给好友，打开后点击加入即可。房间保留 24 小时，刷新后可重新进入。</p>
+      </> : <div className="room-create-empty"><Users size={32} /><h3>{linkBusy ? '正在为你准备房间…' : '邀一位好友，边聊边下'}</h3><p>自动生成 6 位数字房间码和完整邀请链接，无需互发应答码。</p>
+        <button className="primary-button full" disabled={linkBusy} onClick={() => session.mode === 'online' ? void createRoom() : openSetup(session.kind, 'online')}>{linkBusy ? <LoaderCircle size={17} className="spin" /> : <Plus size={17} />}{linkBusy ? '正在创建' : '创建好友房间'}</button>
+      </div> : <form onSubmit={e => { e.preventDefault(); void joinRoom(); }}>
+        <label className="field-label" htmlFor="room-code">6 位房间码或邀请链接</label>
+        <input autoFocus id="room-code" className="room-code-input" inputMode="numeric" autoComplete="off" placeholder="例如 123456" value={codeInput} onChange={e => setCodeInput(e.target.value)} maxLength={512} />
+        <p className="field-help">也可以直接粘贴好友发来的完整邀请链接。</p>
+        <button className="primary-button full" type="submit" disabled={!codeInput.trim() || linkBusy}>{linkBusy ? <LoaderCircle size={17} className="spin" /> : <Link2 size={17} />}{linkBusy ? '正在加入…' : '加入房间'}</button>
+        {roomCode && linkState !== 'connected' && <button type="button" className="text-button full" onClick={() => void joinRoom(roomCode)}>重新加入当前房间 {roomCode}</button>}
+      </form>}
+      {linkError && <p className="inline-error" role="alert">{linkError}</p>}
     </Modal>}
 
     {dialog === 'rules' && <Modal title="落子之前，了解这些" eyebrow="玩法说明" onClose={() => setDialog(null)}>
-      <div className="prose"><h3>中国象棋</h3><p>红先黑后。支持蹩马腿、塞象眼、炮架、九宫、过河兵和将帅不得照面等走法限制。将死、困毙均判负。</p><p>休闲规则：三次重复局面判和；若一方在重复过程中始终将军，则长将方判负。连续 60 回合无吃子判和。长捉等复杂棋例暂不按赛事规则自动裁定，可双方求和。</p><h3>国际象棋</h3><p>白先黑后。支持王车易位、吃过路兵及升后、车、象、马。将死判胜，逼和与子力不足判和。</p><p>休闲规则：三次重复和五十回合无吃子、无兵移动时自动判和。赛事中涉及申请和棋的流程，本版本采用自动结束。</p><h3>怎么操作</h3><p>点击棋子再点击目标，或直接拖动。选中棋子后显示合法落点；键盘方向键移动焦点，回车选择。国际象棋兵到达底线时会弹出升变选项。</p><h3>好友直连</h3><p>邀请方发邀请码，加入方返回应答码，邀请方粘贴应答码后连接。双方独立校验走法；悔棋、求和和重开需要对方同意。部分网络需要自备 TURN 中继。</p></div>
+      <div className="prose"><h3>中国象棋</h3><p>红先黑后。支持蹩马腿、塞象眼、炮架、九宫、过河兵和将帅不得照面等走法限制。将死、困毙均判负。</p><p>休闲规则：三次重复局面判和；若一方在重复过程中始终将军，则长将方判负。连续 60 回合无吃子判和。长捉等复杂棋例暂不按赛事规则自动裁定，可双方求和。</p><h3>国际象棋</h3><p>白先黑后。支持王车易位、吃过路兵及升后、车、象、马。将死判胜，逼和与子力不足判和。</p><p>休闲规则：三次重复和五十回合无吃子、无兵移动时自动判和。赛事中涉及申请和棋的流程，本版本采用自动结束。</p><h3>怎么操作</h3><p>点击棋子再点击目标，或直接拖动。选中棋子后显示合法落点；键盘方向键移动焦点，回车选择。国际象棋兵到达底线时会弹出升变选项。</p><h3>好友房间与语音</h3><p>创建房间后，把完整邀请链接或 6 位数字房间码发给好友。每间房间两位棋手，有效期 24 小时；刷新后可重连。悔棋、求和和重开需对方同意。点击“开启麦克风”并允许浏览器授权后，即可在房间聊天；关闭麦克风或离开房间会停止收音。语音不录制。</p></div>
     </Modal>}
     {dialog === 'about' && <Modal title="弈间，安静下一盘" eyebrow="关于与开源" onClose={() => setDialog(null)}><div className="prose"><p>只做中国象棋与国际象棋。没有账号，棋谱保存在你的设备；AI 在浏览器中计算，完成资源加载和缓存后可离线对战。</p><p>本项目以 GPL-3.0 发布。中国象棋规则模块源自 chess-train，国际象棋规则使用 chess.js，AI 分别采用 Pikafish 和 Stockfish.js。棋盘与国际象棋棋子由本项目绘制。</p><p>Pikafish 神经网络权重适用其独立许可，当前版本仅用于免费非商业场景。</p><div className="license-links"><a href="https://github.com/wxz52155/xq" target="_blank" rel="noreferrer">项目完整源码</a><a href="/licenses/THIRD-PARTY.txt" target="_blank" rel="noreferrer">第三方与构建来源</a><a href="/licenses/GPL-3.0.txt" target="_blank" rel="noreferrer">GPL-3.0</a><a href="/licenses/NNUE-License.txt" target="_blank" rel="noreferrer">Pikafish 权重许可</a></div></div></Modal>}
     {promotion && <Modal title="选择升变棋子" eyebrow="兵已到达底线" onClose={() => setPromotion(null)}><p className="field-help">你可以将兵升变为后、车、象或马。</p><div className="promotion-options">{(['q', 'r', 'b', 'n'] as const).map(type => <button key={type} onClick={() => chooseMove(promotion.from, promotion.to, type)}><ChessPiece type={type} side={live.turn} /><strong>{{ q: '后', r: '车', b: '象', n: '马' }[type]}</strong></button>)}</div></Modal>}

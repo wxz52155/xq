@@ -1,0 +1,1493 @@
+{
+  "version": "funny-pack-v1",
+  "assets": [
+    {
+      "path": "/audio/pack/xiangqi/foley_king.mp3",
+      "sha256": "fcec7937ba74b2122d5f2b553b510dd1c738c609dcfb6a62bca451e1da4474d1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_king.mp3",
+      "sha256": "4670e1628a4fe7b78d9e45b6ec9143d030ba39b5da25c108ab312bf597f2f00a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_king.mp3",
+      "sha256": "b18504509f777050e1c9a7bb3ceca0026b95e947ccaf2cc938e207d50b2295dc"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_king_alt.mp3",
+      "sha256": "4d40d25fb1c41c11c932efe28debc8bb202a65185d518e59c0f36213739c271d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_king_alt.mp3",
+      "sha256": "2bb956e6149fb57739c07ce937d7826ce0451f8988d330dcf054d76a517f7f1c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_king_alt2.mp3",
+      "sha256": "ce7668a392caae0b697615fa6df7cbacb26f022348548bf340f9dcbf78f42f35"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_king_alt2.mp3",
+      "sha256": "dc03db39427ef888a0e4d7761f0288bc90d70447fa4e6799565eb57f8c1f786f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_advisor.mp3",
+      "sha256": "afa92029411c023e42737e36eed8caf1a45afc1aecc656d2ccd66720582e1766"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_advisor.mp3",
+      "sha256": "6c166d40f2a26c38934d70bc55c679dbd6a80abd4f03aa2d3141b20fee6b5efc"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_advisor.mp3",
+      "sha256": "138005253512f86d414de906eb06b35079db196e000ee9c5462d320bbf63e8f8"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_advisor_alt.mp3",
+      "sha256": "d0f5a750ac782fc30fb7864aff3512de01369343a0b00dd53fff13c1ed48f264"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_advisor_alt.mp3",
+      "sha256": "855342d59b4147ca8a2df2dc46fd2af7d5806a7f05ed90e75d20fab50b9f315f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_advisor_alt2.mp3",
+      "sha256": "e17ad4ce64c8ae1de3917e20e93a89c337714786b61db61642449f97c4b3b226"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_advisor_alt2.mp3",
+      "sha256": "9de48cacb4382675cb9390f0254ee482b60fb5f2c4d7515ba4fc05257f19678e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_elephant.mp3",
+      "sha256": "4361f6d7f742d82862c4005a361ca10748215316fccd4278e90de10c33f053d7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_elephant.mp3",
+      "sha256": "b4bc269db345880faafe6c99284a81b789630d9b978ce76576b4faec349f44a3"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_elephant.mp3",
+      "sha256": "49ade14ffcad62de7288a54583a58ae0901005e0bc4c43b74812eefe45ba7dd5"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_elephant_alt2.mp3",
+      "sha256": "ee0a1ae26125b02955eb69de46547afa7d39a1fe6bef98276735de8ebcc3dbc8"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_elephant_alt2.mp3",
+      "sha256": "6b5fc3c2e6e24e7ba81849ba321f2fa9c310e634d477efdc2a4b71bd46f4f4c2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_horse.mp3",
+      "sha256": "21dbda52c781642cd4ba6c6263205a2bcf98579d67a2cd20afbf9817ea4b3e90"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_horse.mp3",
+      "sha256": "15ba13ea066ac093249f0877b13e3ae408cd14c124c35b0a70311011d4c805e2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_horse.mp3",
+      "sha256": "ef5df1169e779b4551dcbe309294fd3bf5a0dd2cafab145f2694dee427691787"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_horse_alt.mp3",
+      "sha256": "71195c98a2bd3164d0137b22514e6a07b03c98445d6de79a681fecd5ad574127"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_horse_alt.mp3",
+      "sha256": "87f87f2bbf3118c3b6eb98cb89547654c2cc0d966882c7ac956ca9dbd97d068d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_horse_alt2.mp3",
+      "sha256": "98b0fec68a7d3d2e340b2a9eece2f915c300ec18bcccc4af52296c1fa965adad"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_horse_alt2.mp3",
+      "sha256": "386ff794aaecbc947097c3ba26953f0024f8c25172650c20ba9d4a0a74c25af7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_rook.mp3",
+      "sha256": "4344e6157e57b782ceb34e618a6e64fff2ccfe2ae3ed932c364e1aac843bacdf"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_rook.mp3",
+      "sha256": "7ff3985b4f209911dbaea5adbb29384a7d81df07038d2f168c93b1bf2c8ff52f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_rook.mp3",
+      "sha256": "e91496fadefd5aec7f07055e463f1020617634d9f8edb575369c08229525947d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_rook_alt.mp3",
+      "sha256": "478a9bddc8cae2955553226ae7b50f7b60f4ba92ca31e1b03e6a8a29963d09cb"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_rook_alt.mp3",
+      "sha256": "fee5fc1acf54fcb5104dbf0b37ce8c6e8bc24e4271e9c03e4dad06565f7b98c1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_cannon.mp3",
+      "sha256": "2e54541f63736b96eb4d472cac896eff18d543e3183aac3b4432c9e79a4d6d00"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon.mp3",
+      "sha256": "15b381bba5a740024de009ae55b77e5c05d57abca08310d3f9385693f136e607"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_cannon.mp3",
+      "sha256": "57147fa331ecd93b30ca987b98fd6a17438fc1288da05590211c049ba76f0530"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon_alt.mp3",
+      "sha256": "aa6ee2fccca55d39d148548e798476b0c1836f2deb6e97600055715de6b80e14"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_cannon_alt.mp3",
+      "sha256": "5371a650508707b25af35eababd4a57e1f1dd6c5bb6cf64ab98ddddd9107759c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon_alt2.mp3",
+      "sha256": "d4539642b7596145d12fb021563ac5b7952e671a3d8a30dc63cb169ef53038f0"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_cannon_alt2.mp3",
+      "sha256": "70db6640e3c4af3bea525273273a72c3cd7a001fc07abbe97558050e351e2bfc"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_cannon_setup.mp3",
+      "sha256": "d4a5e2f76e565d76e3af142ff2aac9998abf557e15ab75e7b10d092a40eb56dd"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon_setup.mp3",
+      "sha256": "30dee442840910aa23b30150897cbce78747f3469d347d1cc1a04226a357342b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_cannon_setup.mp3",
+      "sha256": "79ce63807435dfca08ab2898d24c6b8ad3da5bb00ee18ef1fc52f7a92e11b25b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon_setup_alt.mp3",
+      "sha256": "c98ba2558508880a6a916da4a4f9fc4527bc4924b4a4116c4c4b450db9d0207c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_cannon_setup_alt.mp3",
+      "sha256": "b05c1216fd67c2686ebd1c124163c1d914f2ce5133d943c93dacf98edd733273"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cannon_setup_alt2.mp3",
+      "sha256": "92a3f9a0bc7ba2c02f003c274577b8d8025d65b91019e03629a3951330253a5f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_cannon_setup_alt2.mp3",
+      "sha256": "17f8eb34728e508df7f7ed2761f779b8dacfa6b31c66130aeaf0ddcd81a7b73e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_pawn_roll.mp3",
+      "sha256": "36858af62e9d29550b31baf0109e370f3e897736c1b8edf5c616dacadcd2a588"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_pawn.mp3",
+      "sha256": "ee6549ccdb27b662920fe00c0b490b468b0657abc6be5e1f77d35e1b8e099f2e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_pawn.mp3",
+      "sha256": "b82499ec5e3ff67db0b0df14423082213964e7a82a5c0d325e36814f17906ee7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_pawn_alt2.mp3",
+      "sha256": "7619648682e2440e05e2c5c50b789a5c02468b5b1136683b05d0e67fe2bf30ee"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_pawn_alt2.mp3",
+      "sha256": "79ee8f9fb0fca1a7d64e90e4950660e7b0e56d793a02ebe150b3c40f809fdba4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_pawn_river.mp3",
+      "sha256": "f776cb02ccb3060109e508c0875791496b39a7091d3d99cd88b6c25bcc67d970"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_pawn_river.mp3",
+      "sha256": "41cf8323304d0e15f6bd01d1fa3cabdd810afc275aa53d9c3420d3d87bc9d432"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_pawn_river.mp3",
+      "sha256": "89085a1ab305f65b46d92305d2491e1961ed6a1811aeb062ed757191057aef0e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_pawn_river_alt.mp3",
+      "sha256": "ee996363a581532d16c7eb99476324fcaeb3f05838b23d3b5fbc7823466fd751"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_pawn_river_alt.mp3",
+      "sha256": "23031a8a924fa74a21d99b4f85d28689f2ed524515ed5addd9949bfa31c5faf9"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_pawn_river_alt2.mp3",
+      "sha256": "dcd555ab3b018a11d6e5b4fcd531020e9c06a69a77adaa48a1fc58f928dae14e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_pawn_river_alt2.mp3",
+      "sha256": "cf4faa3c445b566c67887609f85d1d76697df1a620d21871cc970cadc7ac1e8d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_capture.mp3",
+      "sha256": "0bbdccaa7dfc59e28a70827fc6e1ec4e88e45a9f45cb876e5133dcdcf574b515"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture.mp3",
+      "sha256": "6e50fd13d5b1af6d54e3287ed1e8eef80d80e0bb80124e0b0fc9aae7fac91dc9"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture.mp3",
+      "sha256": "562559b416afb123c5cd75917cacb4d97f6a6d10fd316e344f861361f508847e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_smug.mp3",
+      "sha256": "df4076f596f6cae54f177d39b67621ca12e3d8dfe55ad06dd088f27015003e36"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_smug.mp3",
+      "sha256": "db1c7a83b1aa1d1bb1ece37a9c72645b933c4cb8c7af83508c5f70eec594924a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_chomp.mp3",
+      "sha256": "fe9f9d52e66d94e09c2ab72df1d26534052e5bd2ed5a89d200289e83cdec3e7e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_chomp.mp3",
+      "sha256": "276dd3be0e3232b0602ca698070465720a0ca4d3bccdad4b105b03c8068af2af"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_rook.mp3",
+      "sha256": "d9f914ae24195d05c331c1ae41e1671eff68090913fb4e734eb35ca7223af235"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_rook.mp3",
+      "sha256": "849cff925e2fa07cda3bc108f57959d8d62f4d2f2aec2e95b08708821ca01cc1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_rook_alt.mp3",
+      "sha256": "0800cdd5cf1aec0fc109b2451f4bd211038c5172601fa4ee03f5073201f16d7c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_rook_alt.mp3",
+      "sha256": "78c5644bcf611a7add06c3c6686f9669d64f6a973d2181b8dbf2d77e2c4acde1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_rook_alt2.mp3",
+      "sha256": "405afbed2b117b12ddd796fc0b10889e52875d9a4311f9220070d1d0b8ccd55a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_rook_alt2.mp3",
+      "sha256": "77fc1dc2b087836b8caa5385883e5f3895ba6593808e5c008a57886bcb4c4b1a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_cannon.mp3",
+      "sha256": "e6f6f26cde7fd288ac682bf8a254db39c4a72cc14021c4e2bca7d8ce2b3b91ac"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_cannon.mp3",
+      "sha256": "1a42b44cc93caaebb6d7ba9597f5e744653d54304bb570a58bf00d5e019f0911"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_cannon_alt.mp3",
+      "sha256": "46225bb29e3917a11e19dd6a1d684bb9e4174f3f841019bab1ca48c89e9055f4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_cannon_alt.mp3",
+      "sha256": "136bd1a707124bcd863bff72528df37238bc3225396e9e4c1ace24ecf49a7bc4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_cannon_alt2.mp3",
+      "sha256": "29f31e35a8ca1aaf48878f206da020e742deb3acd3286a53e6f5f3818d56d248"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_cannon_alt2.mp3",
+      "sha256": "612bcb251689bfcfc4f77f88af0526531db9669848652a1521686f19fde2e959"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_horse.mp3",
+      "sha256": "17bded1f8559d53bc24f1a2bf9e52e121289455cc5fa55911971ae412c1cb37d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_horse.mp3",
+      "sha256": "c8aecc09f3040b720e97a629b8604540bfbb5e132b9f52e8822516b7a6efcae9"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_horse_alt.mp3",
+      "sha256": "18c02e7c1130b6b2d705f8b82a99c31648c9239d1e7d920ead6e90ee2dc5c94a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_horse_alt.mp3",
+      "sha256": "42c27ec7629336f5bf463b3be12e355cc90384b923ae8b8f752c60b70fc6b20c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_horse_alt2.mp3",
+      "sha256": "94558a98068b5c2866e0e51b6889a12a0450870a732688ec57ddf531f5f6b3a2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_horse_alt2.mp3",
+      "sha256": "bba8905bc2c89e48e37a39516c2904565b962ef7c39f4df82eacb01d98df6ab6"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_pawn.mp3",
+      "sha256": "1079c7046b63b3b787f6afe2187f06aea03d548b0300436df932cb6a040746aa"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_capture_pawn.mp3",
+      "sha256": "0ad0f7600e08c657ea636dbc69fdcfb587130c77947e435e6ca5b8d5c156a609"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_pawn_alt.mp3",
+      "sha256": "b01e3a677104bdbed6c3b115823347713745b4b6155dd9918abe418e93208578"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_pawn_alt.mp3",
+      "sha256": "f2c90e0e4eec9f6326914bc7f7895a40ba03ceb77cfa879756716c62be206f4b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_capture_pawn_alt2.mp3",
+      "sha256": "db8bb36f4faf3a4c1b3d4036fb6d3b01450e42460a632189e06e983a8ba0ef5e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_capture_pawn_alt2.mp3",
+      "sha256": "a9d8cb0419503086b68f42645046f59f15729b995914047aa9bbcf623822d2de"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_place.mp3",
+      "sha256": "68749afdf03d05e098f944ad731bdf9c60001d96cc16f2c642dc29aff96fbdfb"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_place.mp3",
+      "sha256": "cd43ace58c92161498fa41e528b28d3c27aefa70243e31dd4cd1dc08497f7fcf"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_move.mp3",
+      "sha256": "ab2fe1c7af945349c2d0f2e1ceb95c46a4ac106fd76a151492aff5c4b44cbd0a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_place_alt.mp3",
+      "sha256": "72ae335b755670f8d4233689cc4e775a94c216b51f4352f601d40cf19f22d599"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_place_alt.mp3",
+      "sha256": "566d25731b64697f9693dd01dda7e32bceec56721b3de43d8846bfa7846993f2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_select.mp3",
+      "sha256": "b337fe7b170e93cb2252f7259d19d4be18edd03499c41dc4de094aebb462cb4d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_select.mp3",
+      "sha256": "63a62c5bd6b7f63d065564d06c3c2d5a9faa8d66de58dc498898f7afa5d87c5f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_select.mp3",
+      "sha256": "8ab70d5d30184f17a70975207e19add4314d37a82d3eb0ffc6ae589efe51ccc6"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_select_alt.mp3",
+      "sha256": "2280e020270c1e415fc490926d0c3ecd13a5e2bd6d08c83afaf20bff95680824"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_select_alt.mp3",
+      "sha256": "48fdecc5a5930aec575e00cb4b2848a5eaa1ea3263ffdfc8aa65e6067bfd2e8c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_cancel.mp3",
+      "sha256": "6130940bcdf365578619d3072d488a94ea978951863a0c26cbeb57a8c5ae36cb"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cancel.mp3",
+      "sha256": "d57f91ac2379485f17d2c64d45f2d778766513e8f0a650647359915a3e034594"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_cancel.mp3",
+      "sha256": "b268592c4860ae7871a8e46a044ab9ececb36158d1bd1296926bf9254ee770f4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_cancel_alt2.mp3",
+      "sha256": "dd21f6559078e73695772f1365a5e60bb539af4fed9bb533583d6b2bd63cf293"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_cancel_alt2.mp3",
+      "sha256": "cf0541c7f9c86256d6195c538d73f1fb8a0842d53259dd76eeecf38360c6de1e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_check.mp3",
+      "sha256": "ad84918f21fbc19e9640c6be8824a4552193e7c35706cb896f1292aa686a7eb2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_check.mp3",
+      "sha256": "b9a163edcf00659274e0fc2c166527d6641452f947cf178a5dd3e36f450cb4c1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_check.mp3",
+      "sha256": "90f82c0ba2f9e787948a591b30cbe0c26ffab22b74829ac84fa6539d35efcc1d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_check_short.mp3",
+      "sha256": "c8c86b57ef68e6ff475a4e9d226a9cf3afa72e4322684bd88eb382221f900419"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_check_short.mp3",
+      "sha256": "1075c242df75106397f7cd0b6382a04de08bea7df0486410126735efa73628fa"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_check_taunt.mp3",
+      "sha256": "1b9b56d0af71a7fd728df841f22910c57f7276bffc9e8462e3d884c52b092353"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_check_taunt.mp3",
+      "sha256": "695775cdc22348edca3684c1b3af6601ec2fbdb18c3c5445a8a8c338f3302300"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_double_check.mp3",
+      "sha256": "fd68757644e77a94baa652e114880457f54835c1054d5a2eb7aefcd11fb301f1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_double_check.mp3",
+      "sha256": "522e12654dce69ff76609a745718d9fca57053c1ab59f8949307d190f04ed601"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_double_check.mp3",
+      "sha256": "40bfa7b1ca446a6bf504e69a5aa46051f3b4a62f03cfb7a440e6836c71a6958e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_double_check_alt.mp3",
+      "sha256": "5af0ee711c712f5f7ed11c2ad7bb7a13ff1abcd6c347247ae2e9f98358393780"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_double_check_alt.mp3",
+      "sha256": "badf837ade54fecdc4d6e6a79925bf19727c15e72da7e3907bf751c2ecf7ed42"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_double_check_alt2.mp3",
+      "sha256": "59b5ae3fe745b1db4db2a6f987e78c52e39a7c1b5b9e61d762c9cf4564df481b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_double_check_alt2.mp3",
+      "sha256": "804e4291f12c45cbcdc19a7a9356f3bf4cddf04f96e6009ec45600739568c526"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_respond_check.mp3",
+      "sha256": "12625643bcc2b4f556d339684aee58742277012a187a0cb2d3376514a90dd565"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_respond_check.mp3",
+      "sha256": "968b7b26f3800c5c6510a42abbf60417fef40ebc4015ac4f026a27b478af99b7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_respond_check.mp3",
+      "sha256": "0409e20eef5336e53153b78257906b9b2fa1420d1b30daff82f27e633ea168c9"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_respond_check_alt.mp3",
+      "sha256": "8856fdb482ce2ca35d67c11c562403c96f6d1dea80e1e373c82c4d9b37060364"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_respond_check_alt.mp3",
+      "sha256": "a04391cc68c9155da57df00ce7f70f30e8c019abf91cf911760c2da0bbd3d9a0"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_respond_check_alt2.mp3",
+      "sha256": "cd6e274c590eaf291467a7ca45e0bbd4d461156de6cac354fad41b059ded374f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_respond_check_alt2.mp3",
+      "sha256": "b6bbb9e600ce2d8486e10fa479537af9135c0f65d1431d99d87b5aa6d600104a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_mate.mp3",
+      "sha256": "699c957567338cae638993dd7e36a73509c853db52251713f020a627d8014b12"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_mate.mp3",
+      "sha256": "14456ea96131ff8b60c7775f15dc4179275d1a8806b8ecbaa68e7247da1becee"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_mate.mp3",
+      "sha256": "655a405efa90447ec4c94f807d9c17088f9f076312cb324732993da78732a66b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_mate_alt.mp3",
+      "sha256": "6566fd255ba867c5fc28e7d0d2717ba62b7ae64e4f3a17ead4a631afe76892a3"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_mate_alt.mp3",
+      "sha256": "752ccd63eb5216b0d82425df70ae07ddfe16cb5262ea8ace9ff5ef6864334e0c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_mate_alt2.mp3",
+      "sha256": "c4f6aee95be6954db395cd3c379467b1bcf35a21a487b463d7ae9995971d32ad"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_mate_alt2.mp3",
+      "sha256": "5b830e8ce166ef9721174d648112dad44f9d9122012eb47c0dfbf6650a6fb958"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_undo.mp3",
+      "sha256": "7a11b281586eae1a3c488950023b470f067ca240f7d3746ea955ca89150eb23d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_undo.mp3",
+      "sha256": "a7f2b7659f3fde4e38935ce9f4f1502156e45cf92a3cc30f7b8a20f517c4385c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_undo.mp3",
+      "sha256": "31ce0f6d1be9d0a731190b1c877864fc03fb26c6e266deaf149baeb3a64d50e7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_undo_alt.mp3",
+      "sha256": "07b5393279c0a11b7e1e753e1afd8fa1230e76df21b1041a50bdf91f9467a7c9"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_undo_alt.mp3",
+      "sha256": "54f8b34756bb449c22979c65884aeaeaa0d4d635a3b7dce8926b4ae990011b06"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_undo_slip.mp3",
+      "sha256": "9ec34c8321beac33fa7077c12e1547182d321807fd102e197e389ae0d72d099c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_undo_slip.mp3",
+      "sha256": "be7772990c1f0be3932c489f9910bac819610921f92ff3d960cf6471ab2eb85f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_start.mp3",
+      "sha256": "8013b0a1931482ed353dd1b55b2c8c6c68af6be0145988c0437b5b18492025f7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_start.mp3",
+      "sha256": "49dc6e1b2f6eb1a7636f0d0606e5d4853f9a522f0fa78831c0cca65cffba1044"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_start.mp3",
+      "sha256": "67b468412145190a8b723b9d35713e7292f9938f4359856320b1eca1592599c6"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_start_alt.mp3",
+      "sha256": "6c14777badd610e5e57b1b00313372f17cedb4bb413a9b767ff6d8bf4b0decce"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_start_alt.mp3",
+      "sha256": "2214863895c1a7cd65e51c1ba654d8ca77991b24786a9a5b32073cc78c49ea59"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_start_alt2.mp3",
+      "sha256": "d611177820987ff6f46283a1f202affeb2e6beced18a64fcebc1c928773afdf6"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_start_alt2.mp3",
+      "sha256": "6f75ea92e93cf9f233c066a2ba701f93b52c4253aa9b0ef33a2610873f9ff98b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_restart.mp3",
+      "sha256": "33d3b1d71d746634ec10399fca05f41abde21ee44cc99f086070dc84c70f9be2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_restart.mp3",
+      "sha256": "31114e2aab48b8e69cccf3290bdd9b03976b33ccd601aff01a798ee339a44a72"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_restart.mp3",
+      "sha256": "40fe492c6e84392a11a49d9f502f6a3f5f48982876c7a07b374347f3cf217406"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_restart_alt.mp3",
+      "sha256": "b1752f507065b689d4c8fd050f03bfc193e360692fae960c819d392fc1a7e51b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_restart_alt.mp3",
+      "sha256": "9aa53b4219dc7fb178ccacce494e8cfdee4e901c9543700a709c32e0741256ea"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_restart_alt2.mp3",
+      "sha256": "91dbe408b6ad7f9a6b0fa3d16a6d7861daac4025b1281f114a04d024b3f042f7"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_restart_alt2.mp3",
+      "sha256": "c0d0c7c91222fd2ea010a43a5a264323716b1ca6c8e44ae68958a9ef41fb7482"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_win.mp3",
+      "sha256": "d437f78908e6c0d2b75884113ccce34ff64694946247b7e19a969523fb5eebb3"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_win.mp3",
+      "sha256": "cc8d021549d89fe8151298fc95bccb70ef17dbbf40c36fbefd677e062aee7307"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_win.mp3",
+      "sha256": "5f39b55a626a947f086c90209f0b041b529fecc435a7fc5d33d7b1378800f4b4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_win_alt.mp3",
+      "sha256": "67441d0ae83e9d9ce9b0e444a42f62c649b1e60472cbd0e8538a85547853f4e6"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_win_alt.mp3",
+      "sha256": "643699fc4291cae483529ebbffc563049bdf469cc951979d8d0efb6b4f612104"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_win_alt2.mp3",
+      "sha256": "821d0fb202fa7a336f4c2f4c5035d4b5c337657b0d5be907f44272a526196e6e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_win_alt2.mp3",
+      "sha256": "3e365433650999d0289fb9d90df049002bbcf041ad10d6c90c8d08f07fbbcdc0"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_lose.mp3",
+      "sha256": "7ae7b4ba61ff5d3a51bc9e9381ebafe8c427c7be05a46b3f3420dcc1ab3abedb"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_lose.mp3",
+      "sha256": "6e07f3d4b5a577697e617edaa69650ccdf78b5eaa5d747e7b33d5774d0e7daee"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_lose.mp3",
+      "sha256": "57b8ce9f01addf12a97c34dc136ed3bfa70d51166b6048cc139db7ca14124270"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_lose_alt.mp3",
+      "sha256": "89aee0ad980ff82e5b132ca035c1ba0237163f55f58c45d39899f07adb30cd89"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_lose_alt.mp3",
+      "sha256": "4086f3663bba543c0c1e6f1a4734ec09c784ea6c4c6e3a6fa92edb638dddf8c5"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_lose_alt2.mp3",
+      "sha256": "cfb515c8178c4f62a8c259d61f6cfbcdbc7895561bfef0fc2fb43d18c5927c30"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_lose_alt2.mp3",
+      "sha256": "cbf30fb70c7f3ac2a111eaf5fe0db9a006640361dcbde0f3095079271bed29d1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_resign.mp3",
+      "sha256": "3e9935f5fd6db240ee97443c6fb364b1168521f2ffea2456059b46a3cf96f7c1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_resign.mp3",
+      "sha256": "61ebea82e30b6b56120b4e445256d0b6ec3677b52d5cf99e1c863d36260ada77"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_resign.mp3",
+      "sha256": "c9c25f323c657c4f106c844b9c57777151972f0e00c89047369bfb0640fab471"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_resign_alt.mp3",
+      "sha256": "5964b33cd173715c23afabe0692a0f147c3242ca4f23fa4010e112eed82e27e5"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_resign_alt.mp3",
+      "sha256": "e7bdddb8e426c7340ee7c5895d7ea2bd8a07fce0a63b7c3ebc2312807d723777"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_resign_alt2.mp3",
+      "sha256": "7a22f33b08160167439c1fa19df1dd74e9220b90474c134021ada7bb6a753f30"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_resign_alt2.mp3",
+      "sha256": "8652eb224b5c09c45982e9fd3dc97a125a48b5e77511cb8bab7b0b284f990050"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_draw.mp3",
+      "sha256": "8a56d7bae9ca93b9e4d1ea6945d95fb73097228ff0fd3261d6165bc7c9f5fbe1"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw.mp3",
+      "sha256": "df558d01b2f9879b739c730b271e713613023fded168c9203b57ca8e27fa224f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_draw.mp3",
+      "sha256": "11f815fcd46fb96cdfc74d13a0dbfb14afe6c69e9a33bc09012193b996d0d3c8"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw_alt.mp3",
+      "sha256": "c2515992f52a068de8e51396e43b3edd3333ac22be922d1ab576c20a66225189"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_draw_alt.mp3",
+      "sha256": "3ba06b21461d608602678e335332ad45c55ae987f05e055535082940c5487949"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw_alt2.mp3",
+      "sha256": "dca7873ad1199ffd03d8a4ac7621cbe169bca7d0c59e13540a1c4ce94a84a7e3"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_draw_alt2.mp3",
+      "sha256": "dc1d9f36e3c96ca7f9e6117e7873b2a2df57f68aafe9293cf89f920e2ab7723e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_draw_offer.mp3",
+      "sha256": "a4f4ab9d534405f8c14cc2a9acf07b6d94df8ca06f025f5c5a4dbf3e3f11369e"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw_offer.mp3",
+      "sha256": "abc3ba2da22fbc85b715f476f0c257756b0bd5fd343768ec6fc7a851b6ca216c"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_draw_offer.mp3",
+      "sha256": "2d223e16fdabb86406278e731fd32ffd96bf5925cc46890c9e8ad2f84d20ea6a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw_offer_alt.mp3",
+      "sha256": "7b6d22acb5f47bc4c0c741ca79754cd0c88dc42f43cb4f376478d64d10974c39"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_draw_offer_alt.mp3",
+      "sha256": "97bd881e5d58d746518a2a688bbcb81bfa96ddd24b50558851277a75612efd81"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_draw_offer_alt2.mp3",
+      "sha256": "385611ce2a72a47fb7fc66496f1e270f4162622cb553b6a20969339756cc9675"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_draw_offer_alt2.mp3",
+      "sha256": "43c5f03aaf184b2efc993e9dd4027525cafb91c9a905d9f110de0e9f1eb086bd"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_illegal.mp3",
+      "sha256": "6a5a157f6f0dfe7053f683da74c7f23f3d6027d2a4c84fe186017531c197a8a4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_illegal.mp3",
+      "sha256": "a8cf9b7241f6fef04500fd893b8ecd85d0463f37ab522e16047b025ba2810429"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_illegal.mp3",
+      "sha256": "c4e4da4726183ba98da45bb1761a0a9c875008ed91953a1e3c43e592b4748902"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_illegal_alt.mp3",
+      "sha256": "d357359f1fd5a73cb754aff4facdbd48fb7b528d817e44240b830ba35d0e261b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_illegal_alt.mp3",
+      "sha256": "030c35b44cc1798098a30ce78dea85cf6167fca16ba70ed270ba6d97bf781f40"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_illegal_alt2.mp3",
+      "sha256": "717005e134ef4bed105009467d4e3cfcc3b945055bd9a8992651e193d2e44348"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_illegal_alt2.mp3",
+      "sha256": "ad59117a483fcb3030d2202aa294f8e61d7fcf365998213396b82a53218227ad"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_blocked.mp3",
+      "sha256": "9fad96fbc0bdb36da48e3bc1f8ecff67e625d9e9ea3fe6f14322070227cbac4f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_blocked.mp3",
+      "sha256": "b1b85bdfa9ad30703d6f4b4417561ab1924d9edb472831550c45d1a17650b8af"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_blocked.mp3",
+      "sha256": "a2e7840ad00cbe9b6932fa15ff23f4b9396d0369bf491e5b0b77caf9e89a27ea"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_blocked_alt.mp3",
+      "sha256": "27f7313921dca7a1b48b3d73e4bfd0079dd6360ae4fc7002b8f9e3a9d6eb948d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_blocked_alt.mp3",
+      "sha256": "0cfe9af6accc6d9ee654d741eca60cd48e9256d34380dc631890abddebc59b58"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_blocked_alt2.mp3",
+      "sha256": "a23d596a441924625a2c52a003d726b146190db4b168dbc5ba63568d8d18950a"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_blocked_alt2.mp3",
+      "sha256": "4feec1a7d6dd43235b09c7a41223f1cc9386c3c3770eeb390fbedbb56274eaf0"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_stalemate.mp3",
+      "sha256": "2592b6fdb9d62453ccd2ce8ed6c622e823a6d127a7a7600d79673a3183cfa685"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_stalemate.mp3",
+      "sha256": "bb41a5061335889ab774b28f0306243a07306632c91e5b35fc80b46a352bde10"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_stalemate.mp3",
+      "sha256": "4c19f7e86e7b9d3cdc1d8256b77babe82ea3edabee0e954ab28452706117408f"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_stalemate_alt.mp3",
+      "sha256": "555df4e04275053cbd2f6840393be2d97a38fa86c2d03d3803d047f9335fd6a2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_stalemate_alt.mp3",
+      "sha256": "e22c4eab82046ebdc5b9ab98a33db6faf8b4f907fa6397b3efb0c37ae45499f2"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_stalemate_alt2.mp3",
+      "sha256": "c0b46e9d6faf0350fc3a0a3cb4828870ae2efcd3a2e408624de0ce94667b6cc3"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_stalemate_alt2.mp3",
+      "sha256": "48caec28a02201b70f80f29d9ec81aad336eeb89395a1a097b8172147ae4bf4b"
+    },
+    {
+      "path": "/audio/pack/xiangqi/foley_perpetual.mp3",
+      "sha256": "6a5a157f6f0dfe7053f683da74c7f23f3d6027d2a4c84fe186017531c197a8a4"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_perpetual.mp3",
+      "sha256": "fc7c6625751f03707cccfe53be976f4909d1cb7844274af64ddee0e50cc6470d"
+    },
+    {
+      "path": "/audio/pack/xiangqi/voice_perpetual.mp3",
+      "sha256": "5d291f93fb7c258f2beed9926daf2e67cce64bc619256d66aa20cf7953d57c35"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_perpetual_alt.mp3",
+      "sha256": "d8accc9029c24e7614595bfcacb45fec1e76a650a7a559a2d96a67c14c957f92"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_perpetual_alt.mp3",
+      "sha256": "6f8df226e4a21d68b847982af14f13f5dd053d20b0a15f5f85108523247f4ebc"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_mix_perpetual_alt2.mp3",
+      "sha256": "d1a72cde6912b855916c6521bdbaf5b72cee6d269add7b61d5ada96b38cd53f0"
+    },
+    {
+      "path": "/audio/pack/xiangqi/xq_voice_perpetual_alt2.mp3",
+      "sha256": "fac0915a1cebbf085cb93af4499d079e33cc31c776642111b6b3e944eb754361"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_king.mp3",
+      "sha256": "2149eba16c6ec92a5af9f612693efbae8a3b70e599feedc6589e3dcde38ec449"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_king.mp3",
+      "sha256": "c2e3a3905ec1a9f4c6a20b69b7ed9c99230e231408a37e49b6f923d0aed88892"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_king.mp3",
+      "sha256": "27c9deea444839d14045e39746f35d43df077a96aaefb79b29d7a0ec4785a32a"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_king_alt.mp3",
+      "sha256": "760e4d8edbfebbfa987ac74800cd551a693de906ca06019cba518b1fafb10a2e"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_king_alt.mp3",
+      "sha256": "b07c44ddd72b7a5b0fd26696312237af9acbec7bca8ed3bba85e124a5071bb6f"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_king_alt2.mp3",
+      "sha256": "0c87f77c4d61729654c6e27a094cfa587b9d53acf8f1fc9fef44cbfd0141ecc7"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_king_alt2.mp3",
+      "sha256": "1f49f6957721c1c0defc2111ef5afefbf8aa01694b705ceb464e20b84935ab5c"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_queen.mp3",
+      "sha256": "6cb2365c5a30093dddc403497ce2d8e83f782fbd9b4d2b8023080b9462b154cd"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_queen.mp3",
+      "sha256": "9d881f1b537fb2d33545e7a6292ec1f38e5284c5a8fbc6a794b5561648a5d7b6"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_queen.mp3",
+      "sha256": "54178101e2ac10cb03f5dc803bf1249412d05ac582b83a46f334e64023a7f3ea"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_queen_alt.mp3",
+      "sha256": "d4210964a6c4ccd99844b7b3074f5b8ef85986bae7edff109f624627bba20a67"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_queen_alt.mp3",
+      "sha256": "f487ab1af9cd684522494e46e08d42f2772d1b3f8a9e7c3eb978da08bcbf6156"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_queen_alt2.mp3",
+      "sha256": "5fa54359050db8c3e90c86a7769bd6b36a27aeb8d6114048ca9022adb3f3a04b"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_queen_alt2.mp3",
+      "sha256": "053504da09d44f61a93e7d0ddaef75e8bea61fa5c2a31374349fcbda9a39d79f"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_rook.mp3",
+      "sha256": "cb90758c28392eea84271fb18f2d3000d33e5089b74c14d7d70abbc7069be07b"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_rook.mp3",
+      "sha256": "3127f285f34eff89d013f05290843d117a16621126ccb5de35ecd224e6f6c2e8"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_rook.mp3",
+      "sha256": "3e22993fd0c69d3fbf333005e313c8a758daa12e71fae503fe114efb6a0ccf60"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_rook_alt.mp3",
+      "sha256": "0bc4c3ca28f52206955ea388d7c7f90b691e9124a33260b957b395462e5d6856"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_rook_alt.mp3",
+      "sha256": "6cec42a4e9596a4ed992ec3fc8fe25b4310ca7f4846572184e0bef4a0a1e2b44"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_bishop.mp3",
+      "sha256": "e290a2d055d69fafb26183c03c2baba96a21ec2293c8253309881cf5e0093396"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_bishop.mp3",
+      "sha256": "6b54dff703756a39dd71b79db782ffde221bea78d119102148ca19c824e9570c"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_bishop.mp3",
+      "sha256": "d0b7f59b5dd0e52521e623135b78daa01c3299d4263779471cc46af0f53af3bf"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_bishop_alt.mp3",
+      "sha256": "0f8ae43f5d88ae611f563369b056ffe4cc0c17751fde4d8dab1d18bf669bb88e"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_bishop_alt.mp3",
+      "sha256": "5606f8f204b26700f7c0db5c4635004b4f0d71f22812b9c6872f6859bec073b4"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_bishop_alt2.mp3",
+      "sha256": "4db3b085da94bc942aca58904aecadc00140964a139e155554234761379735a3"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_bishop_alt2.mp3",
+      "sha256": "9e66222b93a8907485da9b12a8e5e911d49d92cddd1d4fa98b41d1c6816a7796"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_knight.mp3",
+      "sha256": "191aca3760f6c52eb03bfd129da99442e2beb914ab66a11ea2dd50d12e8db0ef"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_knight.mp3",
+      "sha256": "561491e022d70e1697a6a94e4124f2d6aa9d67a2f2d998a64f7e03517ee05b65"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_knight.mp3",
+      "sha256": "da0d0fdf4119bd44d628adaa77399d95405f54471157b623f961fdcaaf668507"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_knight_alt.mp3",
+      "sha256": "74ebcc5d259da51fc76a0817aa62f67a8f51b54d76cdc8a2b8ddbdef4d1d20ce"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_knight_alt.mp3",
+      "sha256": "1c4d4a9ce6fb8cd07c2a483edd852f9eb3f34a6a8c458db66af65b2d394508b5"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_knight_alt2.mp3",
+      "sha256": "a974556a440afddf9b088be328471e82659deb59cb9fa7dceb5814680e2e39a9"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_knight_alt2.mp3",
+      "sha256": "bfc5266d72f82c9978289e394a4fb4e4e87189ddcd5b44c10766954215d9c6e2"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_pawn.mp3",
+      "sha256": "6a13e2d2554de4b14b65fa45239ab83fce5d5c9a0ec924605a3e6ff9253f2662"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_pawn.mp3",
+      "sha256": "44d6e7473fa4147a95a96476c670c625bf88fc7517eef51f3a3283fc9a4ee6e2"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_pawn.mp3",
+      "sha256": "a9a5dc7ee6bba1a95f019a0b119d2402dbab1aebee9c3acf834680bf695561e2"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_pawn_alt2.mp3",
+      "sha256": "d3a73b995c421998d307c66a64e5a091aadd79fedd9c9b214d9be86d8421af5d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_pawn_alt2.mp3",
+      "sha256": "8b40bc32781a454c9c5b50fc30899288ab3675e259cc8668b95ccc5d8f7a26f6"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_capture.mp3",
+      "sha256": "de15ae37a8c9905a76352908cf4e780cccfa786fa68e8d6143a85d86804d17ca"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_capture.mp3",
+      "sha256": "aafe4081a3a1650e91a51eee8f311b4bf85f886eb06b6ec96959d87a65e466db"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_capture.mp3",
+      "sha256": "102543f430303a4106af3efbf0f02653cc783600b12b1ba6caf55ee71ed1f26f"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_capture_alt.mp3",
+      "sha256": "d5e211c670d03dc3741b8e1845a36f3b55cc1098e46a5c6ce9974f848b4e4d5d"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_capture_alt.mp3",
+      "sha256": "03039f3f31804ee86f1d27f6f546c158e36ca52fb96112dfddd2dc88aa2c40f9"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_capture_alt2.mp3",
+      "sha256": "6c02596115fecb6232fa8f82229da7ed4b642d0b3a67594eb6525c2f8c44d92b"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_capture_alt2.mp3",
+      "sha256": "773e69d3bcdeef14501380e17f540d254aaf30828c309b187868ef2c86f6bfb8"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_castle_short.mp3",
+      "sha256": "e332a6c20c67fc700c22866e4505d6d3af1a513ccfe001befae4ba34f3573e09"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_short.mp3",
+      "sha256": "0308c9643d510cbbf6e42dff570200a902078dc4fa91e71ac9d6176f0d2264ee"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_castle_short.mp3",
+      "sha256": "807e203967727eb70da1cc5c8efe4ad32700439cfc6ba636c0410eddae2b9185"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_short_alt.mp3",
+      "sha256": "4cad01812bb3a84816e00d9022c0b55ae8a7ba3b501591ba577c0502085e9dbd"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_castle_short_alt.mp3",
+      "sha256": "f1d3ca33afbfab67b6a9c1d0a17bb58ec954ca45c2401ed8eac26d339dbbb5a8"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_short_alt2.mp3",
+      "sha256": "411724e7799cc1f086540be88f7ce9a976f79cbfd99dfdb2ab28bb8cee0f97f6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_castle_short_alt2.mp3",
+      "sha256": "f13aae51c19f38b12044577a2774250f6e6ba32e3b2a8008b7605500ad9922be"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_castle_long.mp3",
+      "sha256": "3c54a61f1c5210abc1d7ab46f4988dcd8bc66934a8831704787ac2db3472909a"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_long.mp3",
+      "sha256": "eb81f64ff4361e2e3c8b94d7434163b561064964cbe9d5850635ee3045bcf6bf"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_castle_long.mp3",
+      "sha256": "5cd9ff2fa52ec591fb67e24aad94e195957b2839fbb3b4a6a25b111aa8965e74"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_long_alt.mp3",
+      "sha256": "36574ab248b168d0ac43f7ea67f837a4ba0f9d4e1edf57360a73cdadc7c793e1"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_castle_long_alt.mp3",
+      "sha256": "0414e42856d0a0a781b63e4a96407192653c5eb745ef62f8b39bd1c66d3d6c0d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_castle_long_alt2.mp3",
+      "sha256": "3b8684953aeb110e74dd491b8b19cb35ac84d52c7613c47bc1fa5ad34a4b9a83"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_castle_long_alt2.mp3",
+      "sha256": "b7c551bf25ebeff0e63fc32a508f0a22a6564e0b0b07e67b9cddf2dbcb7c20ed"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_en_passant.mp3",
+      "sha256": "8a2dd500e45dd96863c83df4e2e2b115eb1e3a5b6266a8160d7038db05024119"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_en_passant.mp3",
+      "sha256": "b1417e1d5ec74c5d32c7bd262dcbcfecf1e4d173f0a42acb3a0c04d1c6eed661"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_en_passant.mp3",
+      "sha256": "c1df1bace32cf5c0cf27055e8de66328b2ac5737d28b10d00e652b3094899073"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_en_passant_alt.mp3",
+      "sha256": "a022b5a3886adcc725890e948d38e274b7f576be9008a6d6620a6768453bb8f5"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_en_passant_alt.mp3",
+      "sha256": "efcfa8ad5d44c5d7f3624ced416b4e5b59a4e0b625218b2f044bba95c9a1fbdb"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_en_passant_alt2.mp3",
+      "sha256": "7ca9f02698d6d064d97d7608478b6f5d86c8cce0bdb34fcd5a5f8425defca268"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_en_passant_alt2.mp3",
+      "sha256": "a1624fe3830486644239ef7bfb69abc6d70ddb39a9eaf4cbd964172514d25ff4"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_promote.mp3",
+      "sha256": "dc6fcdf18316aa1efb3650df34d03b325b4ed3a90626c7dbcd8e0d97e8b2fd92"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote_queen.mp3",
+      "sha256": "ca6d6a729f01a35b8a5a0fde7c32233577c1e5f3f20904cb2609c2066d084b28"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_promote_queen.mp3",
+      "sha256": "872a288bdb40446e698799ae1c8440ce04e1606b68bf3da6ca39ffc368376175"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote_queen_alt.mp3",
+      "sha256": "df538981e304f4b4c365b47c144924a99782caadc63dc25f2f357ddb732afbca"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_promote_queen_alt.mp3",
+      "sha256": "13c520778467de4cfb7988796d9d275dd9debed1739f6483a79183d8b441c236"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote_queen_alt2.mp3",
+      "sha256": "8ee9959004be82731199abc1078d4278a89d7eacd2e66deb1acddd8e84591d3a"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_promote_queen_alt2.mp3",
+      "sha256": "ffadbd25b4e74de4ac63ad1b4d62907e9b7a21cc120a5d8f001afdb8d743633f"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote.mp3",
+      "sha256": "7a6ef1fff6b42f74f92b6ca93c2c42e05ec941ae595812f6f80dc8e3914ef2ab"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_promote.mp3",
+      "sha256": "daa0de287789df2ff5f79e29ef9b9a5f86801433578f2133e62b0a56dc578854"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote_alt.mp3",
+      "sha256": "11f1060870008648183be9e464a000aa10b0e07e73cbb1203da792c6344172fa"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_promote_alt.mp3",
+      "sha256": "dac10e3220ba09b9130ea0b49f3e1569684531dcd400c7c97625fa0adfb22a63"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_promote_alt2.mp3",
+      "sha256": "29f98c89f95d47910fcf3c0ef86053e38c3c37b11080403828df8cb14b084004"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_promote_alt2.mp3",
+      "sha256": "eeb59739b0f0b2478d7d8a3fb438490cba9310ebb9fb7bc2512b4d05d668ad13"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_check.mp3",
+      "sha256": "da3f83b9800696de8ce51928365d0d5cd9210b36166abf4cc110b9e689743978"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_check.mp3",
+      "sha256": "fb4733a1d24aafab5076fdb90579098961639b952a5ed8cf54db9f2a16bea068"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_check.mp3",
+      "sha256": "f21c6e82e41e9e19470ca95fe6bdd6878ae8f9eaa1a4c004e1f169abb9286dc4"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_check_alt.mp3",
+      "sha256": "d500ba443a8212ee09120ba9f8bbfc207dc9b4ea78ce9697f69bd095b36fce42"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_check_alt.mp3",
+      "sha256": "3d839cfe1812eb567e1d1f3366968745b0c8bf8ab99c371c522cb93f09c59ed6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_check_alt2.mp3",
+      "sha256": "819574a3e315d6391b84aba1aad35b1db9babfc6f3be556e009e2c4e260453fa"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_check_alt2.mp3",
+      "sha256": "f6071aea166103152a31fb239b85b23cab7f086195ae0c558b680b5d5ce40394"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_mate.mp3",
+      "sha256": "a4325a127231354e7bc70402a3f6380d4d048b66508039e5037d7fd7571785e2"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_mate.mp3",
+      "sha256": "86d5ea56cccd4e9706231e888aae220ff26e9d3be528911dfd991ff13d2068de"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_mate.mp3",
+      "sha256": "31b62c2476fedbfbb7c0dfa33eb182d1cfa0283ef15c9ae049b178a3401bf62d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_mate_alt.mp3",
+      "sha256": "97ebad27d0d9f242dec1c439097f54e1f78fe08bd5e9fd4bfea70877afaea9cc"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_mate_alt.mp3",
+      "sha256": "6c26e89e2693dce9cbc87f1a4763f964ba2aabe23122d2aca2f5fd8018565b66"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_mate_alt2.mp3",
+      "sha256": "6cdc6d05480e994de81bea857199bc07cc3e6c6acdc5d4fc785517507f70da9f"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_mate_alt2.mp3",
+      "sha256": "d3f7973bf45a2b55503081e13ea3c0c666434f3f1c67feefc153b02d01b52cf7"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_stalemate.mp3",
+      "sha256": "f9c6c58d193d179d77ed43f33e8b12088be74391f8e11bad5b813ce8926b3aa6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_stalemate.mp3",
+      "sha256": "ec59f9d3ea6c000b777937dbb08d64a0613b484edf741dc231ad882e57214dc6"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_stalemate.mp3",
+      "sha256": "03ea9b1c12afaa09ca795024c8180574f214baaa8c5a33b988b589fd5242eac5"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_stalemate_alt.mp3",
+      "sha256": "4e5673add75c35cf206e6bc6120f001f126029c22c85903111c430a34bd5979e"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_stalemate_alt.mp3",
+      "sha256": "4b76fce5804631408e65f7155b832a1aacc103a9b68c64309d10146524234ee7"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_stalemate_alt2.mp3",
+      "sha256": "801119082604fa85a53f6b71eb0a9b9ed4a0faaed31248c49a47541551ae528c"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_stalemate_alt2.mp3",
+      "sha256": "7ba5f990ca84e3feb78827e339d0daf9eb537f19ed1dcb910c3bfe1fc57628de"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_place.mp3",
+      "sha256": "039601f8f18f9f3312806fab0f8e3d3deb5eeb0a93f5d942c3b9a2adfe961043"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_place.mp3",
+      "sha256": "59289925342dc04ad06c372348e86707c126d343e8801eb35226c921e0e07464"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_place.mp3",
+      "sha256": "6d2062beb6396a27f6c88f43c390871e850ce3ea2ce17c6994e1b220d9641b8c"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_place_alt.mp3",
+      "sha256": "a445cd0aa018e9919623aa5c3c48e78aab1d804c5a17fbd9666a82fbd42d97b5"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_place_alt.mp3",
+      "sha256": "59d9f709481bd50c0f09dddbec2597f210cbd3dda02e083db738d337114820b8"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_select.mp3",
+      "sha256": "c75e8b9efbfaeb944c0cff111c80eabf217057ba540756ec57438561050d7af2"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_select.mp3",
+      "sha256": "51cb750b861cf6ea3c200b8582a610ecfd761debeabdba3e4ce765eaf49b7ba5"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_select.mp3",
+      "sha256": "797c9507ca6a4c278df425f2571af10eedb026ce66e6644fae3b2afb1824d5ae"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_select_alt.mp3",
+      "sha256": "f84ed79fb7e75010077a1884d1210aec90ac79720e9488e6305b892554d380ff"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_select_alt.mp3",
+      "sha256": "6745b47e4607d11cb0317ef7e2c8c02d062e1362ece20b6afe4c283449099578"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_cancel.mp3",
+      "sha256": "f01c7caf393ac8ff943f699553caf109f4a4a884a6a7bb1328db93297a643529"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_cancel.mp3",
+      "sha256": "3ac0222588ba83a380fbe616f338b61f25d604ffd657db9873322e1768221dd6"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_cancel.mp3",
+      "sha256": "8f06780c269277d1370a6ace69ef6c7177c48706811920858104780aadf96e58"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_cancel_alt2.mp3",
+      "sha256": "7025796b21eb644f5c16a31b2a7b56e99b30e391d3f98154db69febd5b9e21a9"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_cancel_alt2.mp3",
+      "sha256": "00738636e22b06c29a17358a09c0f26f8b6406cc9b6a55e1804017734c8e6525"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_undo.mp3",
+      "sha256": "4773c776992216b5eab36b2d761b5b2a75cbeb7badaaa5dc3fe9b5ec7a9d8c9a"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_undo.mp3",
+      "sha256": "0ebcd11eb36dfa90e94b48c04407e465d9f4b8ab36a3493b5a51b31a547ace81"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_undo.mp3",
+      "sha256": "a6b753958ded702d1af19e90b200e523df156a4eb95ba1b2a2530e195683c7ed"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_undo_alt.mp3",
+      "sha256": "7070486b3936066420af831b05214eb9cdc4e49e7f073f779ebcd7a3b20b07b6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_undo_alt.mp3",
+      "sha256": "246cc0fa7d5729a1819b57cc31ee24fc18ed0b4bd395db911b5aeb4c3d63d668"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_undo_alt2.mp3",
+      "sha256": "dc7da2cc10d72e13ccd6ef10ba602d967286f0c708f8d028e16b09916184c862"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_undo_alt2.mp3",
+      "sha256": "19f7cba922b5203770661d2a9162c23e2d3c6679e05179fd20d036a90e06c085"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_start.mp3",
+      "sha256": "5b56d1786a88d7a072d53247f218ef0284f9b29e0ac2ffb21e4953c32093d124"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_start.mp3",
+      "sha256": "0861ecaa409cbc432409a4a2c023403f00b529050570dfa7a7cb9968faa6e4b9"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_start.mp3",
+      "sha256": "54c50bafaa91fb66c62fa4da9849f70571f8d804115f50f13ef228ac99288afa"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_start_alt.mp3",
+      "sha256": "d7385e46d1dc2554518220a350e37c51f926bb32638e201bb87b4c0c2d3be234"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_start_alt.mp3",
+      "sha256": "15f28329507944806735f68cde6894a66bbdfb96a0bce392a60a8e72301cefc3"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_start_alt2.mp3",
+      "sha256": "e9be344417dd3ddddb9ddd97caa20ab8493e90c0241f1cc92c5d06d4146666e6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_start_alt2.mp3",
+      "sha256": "40b8fce62105212536f3ea38dcf58eda1b85995cd6d0582804a8f7a921d91c92"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_win.mp3",
+      "sha256": "9e3afc5f1d90914170841f6867349615911acbe4e3c7da04a73ef698fb2119bf"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_win.mp3",
+      "sha256": "80e3dd276bfcc7514ff470e27678ce48bf5fc9ecc9c510bbafd2c8cb4763018d"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_win.mp3",
+      "sha256": "d443106ef5f7e0cc3b8b0db5b4f4f901a35b4daf8773bd41953976c2049556a0"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_win_alt.mp3",
+      "sha256": "480716997581a95024484694f39235b0a9425551ebb90b65c2d34d2567207f0a"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_win_alt.mp3",
+      "sha256": "4e1834f54c648061d4917bdd7344e525372718c6b6fafeb34ff5afdbc4697e7d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_win_alt2.mp3",
+      "sha256": "f788c59188b41cf51255dae863c0eacb1760f443391c943168d99ebb8b8f29c1"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_win_alt2.mp3",
+      "sha256": "9fb780d4c4f345ce7f995693fdbf67ee1734c0b823c87328aa29a468ffb93bfd"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_resign.mp3",
+      "sha256": "1ae72a09098200eb9f110c18690405049251bff24081c6406218d6494335a161"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_resign.mp3",
+      "sha256": "cc454e5bc64d1b4aa0feda42efc13929491ade49b2f98fc60e74d03f749d2ac3"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_resign.mp3",
+      "sha256": "d475be0fa32abe8dd5611b2bbeb9e57de3e39d27f33ebf504e8830afa7cbb71d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_resign_alt.mp3",
+      "sha256": "a0d41d55d0778721855789d148de6ced20b1ccf675496c0ac9772fe771e1b437"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_resign_alt.mp3",
+      "sha256": "a17bea70029229faa2462131206c35a37fc5b533b7e91f0c088a50fb1bfe54cb"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_resign_alt2.mp3",
+      "sha256": "b196e63f88bcd525c2f5e4b80470b4442c0ce46b2dd5c20c6421738e29a7752b"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_resign_alt2.mp3",
+      "sha256": "8d11f70088f0305c4c0908e30b97ba4729f7400a087c61e72aa258867e9f11b2"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_illegal.mp3",
+      "sha256": "6a5a157f6f0dfe7053f683da74c7f23f3d6027d2a4c84fe186017531c197a8a4"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_illegal.mp3",
+      "sha256": "5a87b6b398ecae43b2e824f9087b33192f76d7bbafaf72344936759decc7561c"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_illegal.mp3",
+      "sha256": "e88bbab437b9dd8377faa640c76fe67d922f7cc60ee2e3e06f074e592077c43e"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_illegal_alt.mp3",
+      "sha256": "668c12dc097c6b7edd89d5b32fc06c8766a5d674e296d0c5564c79ba0121f41c"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_illegal_alt.mp3",
+      "sha256": "04537b0439cd72f7597d8213348954d9b6331b98aae4dabb59600ee75c976155"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_illegal_alt2.mp3",
+      "sha256": "9ba80972ea0bfa9e04f4885a96f8fb6a3400d6cbab62d1bceb51c63cd5aa33c8"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_illegal_alt2.mp3",
+      "sha256": "c8f3fb8c69395eb8e21637f437807d7e3b0906d9cd6c0ce4742b2c99f40282c3"
+    },
+    {
+      "path": "/audio/pack/chess/chess_foley_draw.mp3",
+      "sha256": "8a56d7bae9ca93b9e4d1ea6945d95fb73097228ff0fd3261d6165bc7c9f5fbe1"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_draw.mp3",
+      "sha256": "f8bb1fbf3f20f3b7b2e279b63af9bcfcf8d99bce7e1565925c154110322b88ae"
+    },
+    {
+      "path": "/audio/pack/chess/chess_voice_draw.mp3",
+      "sha256": "c170f5f5ea6313b34f49b3e61d59c3543076d6303d88d9f2db7fa1bac51682b6"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_draw_alt.mp3",
+      "sha256": "8c420afc4db2904af1cab38be6ed1fafeb363d4e460eb867af3d2b469393a7e1"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_draw_alt.mp3",
+      "sha256": "375450374d328a57cb2c8de3e56a2e1f7189079bd6a66a28a8bb370b0a6a2542"
+    },
+    {
+      "path": "/audio/pack/chess/ch_mix_draw_alt2.mp3",
+      "sha256": "bfb5170cbe95a8223b3c3bed9fa4e9171f5bdd143337f9ed9460e91f86b9cd6d"
+    },
+    {
+      "path": "/audio/pack/chess/ch_voice_draw_alt2.mp3",
+      "sha256": "8eae1236e1e724bcccfd9754e4ad9a75f6e0027ae350a38d283826e9375294ec"
+    }
+  ]
+}

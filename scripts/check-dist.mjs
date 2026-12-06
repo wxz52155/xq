@@ -15,7 +15,13 @@ async function walk(folder, prefix = '') {
   return files;
 }
 const files = await walk(dist);
-const resources = files.filter(f => !f.startsWith('/engines/') && !f.startsWith('/licenses/') && !['/_headers', '/_redirects', '/sw.js'].includes(f));
+const audio = JSON.parse(await readFile(new URL('audio/manifest.json', dist), 'utf8'));
+for (const asset of audio.assets) {
+  const bytes = await readFile(new URL(asset.path.slice(1), dist));
+  if (!bytes.length || createHash('sha256').update(bytes).digest('hex') !== asset.sha256) throw new Error(`音效文件缺失或校验失败：${asset.path}`);
+}
+console.log(`趣味音效校验通过：${audio.assets.length} 个文件。`);
+const resources = files.filter(f => !f.startsWith('/engines/') && !f.startsWith('/licenses/') && !f.startsWith('/audio/') && !['/_headers', '/_redirects', '/sw.js'].includes(f));
 const version = createHash('sha256');
 for (const f of [...files].sort()) version.update(await readFile(new URL(f.slice(1), dist)));
 const sw = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8');

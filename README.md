@@ -1,6 +1,6 @@
 # 弈间 · 中国象棋与国际象棋
 
-全中文、响应式的网页棋室。支持中国象棋与国际象棋的本地 AI、双人同屏、WebRTC 连接码直连，面向 Cloudflare Pages / Workers 静态部署。
+全中文、响应式的网页棋室。支持中国象棋与国际象棋的本地 AI、双人同屏、六位数字房间码 / 完整邀请链接和房间语音，部署于 Cloudflare Workers + Durable Objects。
 
 ## 已实现
 
@@ -8,10 +8,11 @@
 - 国际象棋：chess.js 规则 + Stockfish 19 Lite 单线程 WASM。支持王车易位、吃过路兵、四种升变。
 - 五档 AI：入门、简单、普通、困难、大师，组合 Skill Level、搜索深度和思考时限，不使用随机走法冒充引擎。
 - 双人同屏：固定视角、轮流翻转、面对面棋子朝向。
-- 好友直连：压缩邀请码 / 应答码，双方走法与局面校验、心跳、断线暂停、重新交换连接码恢复。
+- 好友房间：自动六位数字码、完整邀请链接，服务端校验走棋、断线暂停、刷新重连，每间两人，24 小时过期。
+- 房间语音：手动授权麦克风、开关收音、好友麦克风状态，WebRTC 加密语音，不录制。
 - 联机悔棋、求和、重开需要对方同意，真人模式不提供 AI 提示。
 - IndexedDB 自动保存，棋谱回放、继续、JSON 导入导出、国际象棋 PGN 导入导出。
-- 中文 SVG 棋盘与自绘 SVG 国际象棋棋子，浅色 / 深色主题，音效和辅助落点。
+- 中文 SVG 棋盘与自绘 SVG 国际象棋棋子，浅色 / 深色主题，落子 / 吃子音效、中文报棋和辅助落点。
 - PWA：设置中点击“准备离线对弈”，资源 SHA-256 校验、缓存及两种引擎短搜索自检成功后才显示离线就绪。
 
 首版只包含以上两种棋。杀法、残局和开局训练是后续版本范围。
@@ -39,55 +40,37 @@ npm run preview
 
 ## Cloudflare 部署
 
-完整步骤见 [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)。
-
-### Pages 连接 GitHub
-
-在 Cloudflare Dashboard 中选择 **Workers & Pages → Create application → Pages → Connect to Git**，选择本仓库。
-
-| 配置 | 值 |
-| --- | --- |
-| 生产分支 | `main` |
-| 框架 | React (Vite) / None |
-| 构建命令 | `npm run build` |
-| 输出目录 | `dist` |
-| 根目录 | 留空 |
-| Node 环境变量 | `NODE_VERSION=22` |
-
-无需数据库、游戏服务器、AI API Key 或 Pages Functions。静态资源由同一 Cloudflare 站点提供。
-
-也可以先在已登录 Cloudflare 的本机执行：
+线上地址：[xq.nanpo.cc](https://xq.nanpo.cc/)。完整步骤见 [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)。
 
 ```sh
-npm run deploy:pages
-# 或部署为 Workers 静态站点
+npm ci
+npm run build
+npx wrangler login
 npm run deploy:workers
 ```
 
-默认项目名为 `xq`。Pages 项目名称可在 `package.json` 的 `deploy:pages` 中修改，Workers 名称可在 `wrangler.jsonc` 中修改。
+构建命令 `npm run build`，部署命令 `npx wrangler deploy`。配置中包含房间 Durable Object、限流、静态资源和自定义域名；仅静态 Pages 部署无法提供房间服务。两种 AI 仍在玩家浏览器运行，无需 AI API Key。
 
-Cloudflare 默认子域的国内访问情况取决于网络，不能保证所有地区可达。面向国内使用时建议绑定自己的域名，并在实际使用网络验收。项目不依赖 Vercel。
+## 好友房间与语音
 
-## 好友联机
+1. 新建对局，选择“好友联机”，点击“创建房间”。
+2. 复制完整邀请链接发给好友；也可仅发送六位数字房间码。
+3. 好友打开邀请链接后点“加入房间”，或点棋桌的“加入房间”并输入房间码。无需应答码。
+4. 双方入座后直接下棋；需要语音时，各自点击“开启麦克风”并允许浏览器授权。随时关闭，离开房间后停止收音。
 
-1. 邀请方新建“好友联机”对局，选择棋种和执子。
-2. 点击“生成邀请连接码”，完整发送给好友，保持页面打开。
-3. 好友进入联机弹窗的“加入好友”，粘贴邀请码，生成应答码并发回。
-4. 邀请方粘贴应答码并点击“完成连接”。
+房间限两人、有效期 24 小时，刷新后凭原浏览器的席位凭据重连。当前棋谱由 Cloudflare 暂存并校验；历史棋谱保存在本机。重新开局需双方同意，房间码保持不变。同一浏览器的多个标签页共享席位；测试两人请用不同设备或浏览器配置文件。
 
-连接码是完整 SDP / ICE 信息的压缩编码，长度通常上千字符，**不是六位房间码**。本项目没有信令服务器或房间数据库。默认使用 Cloudflare 公共 STUN 发现公网地址；棋步通过 WebRTC DataChannel 传输。
+语音不录制，默认通过 Cloudflare STUN 协助 WebRTC 直连。严格 NAT / 企业网络可能阻断语音，界面会提示重连；走棋不受影响。当前没有配置付费 TURN 中继。
 
-STUN 不保证所有 NAT、运营商和公司防火墙都允许直连。高级连接选项接受标准 `RTCIceServer[]` JSON，可填入自己的短期 TURN 凭据；凭据只存在当前页面内存。**不要填入 Cloudflare TURN API 密钥，不要把长期凭据提交到 GitHub。**
+## 棋子拟音与趣味中文喊话
 
-刷新、切换网络或锁屏可能中断连接。双方保持相同棋谱，重新生成邀请和应答码可重连；不一致时拒绝静默覆盖。重连前有一方走棋尚未同步时，需要保留棋谱并重新开局。
-
-本模式用于朋友休闲对弈，不是具有服务端裁判和防作弊的排位系统。
+使用用户提供的 boardgame-funny-sfx-pack 2：已按试听网页备注接入 57 类场景，主音效配 1–2 个语义匹配的备用喊话，后续同事件随机切换并避免连续重复。普通走子使用棋子专属音效，吃子、将军、过河、易位、升变和操作反馈分别处理，不使用系统 TTS 朗读坐标。设置中可独立开关拟音 / 趣味喊话，并按场景连续试听备用音效。素材按需加载，准备离线时完整缓存。详见 [音效场景映射](docs/AUDIO.md)。
 
 ## 规则边界
 
 - 中国象棋：将死 / 困毙判负；三次重复判和；单方持续将军造成重复则长将方判负；连续 60 回合无吃子判和。长捉等复杂棋例不做完整赛事裁决，应用“玩法说明”明确展示。
 - 国际象棋：使用 chess.js 判定合法走法和终局。三次重复与五十回合规则在休闲模式自动判和；不同于比赛中的和棋申请流程。
-- 无计时、账号、排位、观战和云同步。浏览器清除本站数据后，本地棋谱与缓存会丢失，请导出备份。
+- 无计时、账号、排位、观战和长期云棋谱；房间当前局面只保留 24 小时。浏览器清除本站数据后，本地棋谱与缓存会丢失，请导出备份。
 
 ## 结构
 
@@ -97,14 +80,21 @@ src/
   Board.tsx            SVG 棋盘、棋子、点击与拖动
   game.ts              双棋种规则适配与棋谱校验
   engine.ts            引擎 Worker、UCI、难度与取消
-  peer.ts              无信令连接码 / WebRTC 协议
+  peer.ts              房间 WebSocket、重连与席位凭据
+  voice.ts             手动麦克风与 WebRTC 语音
+  sound.ts             落子音效与中文报棋
+  room-protocol.ts     前后端共用房间协议
   offline.ts           离线校验和引擎自检
   storage.ts           IndexedDB
   rules/xiangqi.ts     来源于 chess-train 的规则核心
+worker/
+  index.ts             房间 API、Durable Object、WebSocket 与过期清理
+  room-model.ts        轮次校验与双人协商
 scripts/
   prepare-engines.mjs   下载固定构建并校验
   check-dist.mjs        Cloudflare 限制检查、离线清单
 public/
+  audio/               同源中文语音素材
   engines/             同源引擎资源（构建准备）
   licenses/            随站点提供的许可证与来源
   sw.js                Service Worker 模板

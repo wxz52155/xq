@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const parts = (await fs.readdir(root + 'assets/audio-pack')).filter(name => /^\d+\.bin$/.test(name)).sort();
+const bytes = Buffer.concat(await Promise.all(parts.map(name => fs.readFile(root + 'assets/audio-pack/' + name))));
+await fs.writeFile(root + 'assets/audio-pack.zip', bytes);
+const expected = (await fs.readFile(root + 'assets/audio-pack.sha256', 'utf8')).trim();
+if (createHash('sha256').update(bytes).digest('hex') !== expected) throw new Error('源音效包 SHA-256 不匹配');
+execFileSync('unzip', ['-oq', root + 'assets/audio-pack.zip', '-d', root + 'public']);
+console.log('用户提供的趣味音效素材已准备。');

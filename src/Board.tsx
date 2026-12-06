@@ -1,5 +1,6 @@
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { sideName, type GameView, type Kind, type Piece, type Side } from './game';
+import { animatedPieces, type MoveDetails } from './move-details';
 
 export function ChessPiece({ type, side }: { type: string; side: Side }) {
   const fill = side === 'w' ? '#fbf8f0' : '#293d37';
@@ -18,15 +19,39 @@ export function ChessPiece({ type, side }: { type: string; side: Side }) {
   </svg>;
 }
 
+function BoardPiece({ piece, rotate }: { piece: Piece; rotate: boolean }) {
+  return piece.type === piece.type.toUpperCase()
+    ? <span className={`xq-piece ${piece.side === 'w' ? 'red-piece' : 'black-piece'} ${rotate ? 'rotated' : ''}`}><svg className="xq-glyph" viewBox="0 0 45 45" aria-hidden="true"><text x="22.5" y="23" textAnchor="middle" dominantBaseline="central" fontSize="27">{piece.label}</text></svg></span>
+    : <span className={rotate ? 'rotated intl-piece' : 'intl-piece'}><ChessPiece type={piece.type} side={piece.side} /></span>;
+}
+
 interface Props {
   kind: Kind; view: GameView; orientation: Side; selected: number | null;
   onSquare: (square: number) => void; onDrag: (from: number, to: number) => void;
+  moveDetails: MoveDetails | null; replayToken: number; animation: boolean;
   hints: boolean; disabled: boolean; faceToFace: boolean; hint?: { from: number; to: number };
 }
-export default function Board({ kind, view, orientation, selected, onSquare, onDrag, hints, disabled, faceToFace, hint }: Props) {
+export default function Board({ kind, view, orientation, selected, onSquare, onDrag, hints, disabled, faceToFace, hint, moveDetails, replayToken, animation }: Props) {
   const outer = useRef<HTMLDivElement>(null);
   const start = useRef<{ square: number; x: number; y: number } | null>(null);
   const dragged = useRef(false);
+  const previous = useRef<{ fen: string; ply: number; orientation: Side; replayToken: number } | null>(null);
+  const [motion, setMotion] = useState<{ details: MoveDetails; key: number } | null>(null);
+  const motionKey = useRef(0);
+  useLayoutEffect(() => {
+    const last = previous.current;
+    previous.current = { fen: view.fen, ply: view.notations.length, orientation, replayToken };
+    const replaying = !!last && last.replayToken !== replayToken;
+    const advanced = !!last && view.notations.length === last.ply + 1 && view.fens.at(-2) === last.fen;
+    if (!animation || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !moveDetails || !last || last.orientation !== orientation || (!replaying && !advanced)) {
+      setMotion(null); return;
+    }
+    setMotion({ details: moveDetails, key: ++motionKey.current });
+    const timer = window.setTimeout(() => setMotion(null), 1200);
+    return () => window.clearTimeout(timer);
+  }, [view.fen, view.notations.length, view.fens, moveDetails, orientation, replayToken, animation]);
+  const moving = motion ? animatedPieces(motion.details) : null;
+  const locked = disabled || !!motion;
   const xq = kind === 'xiangqi';
   const cols = xq ? 9 : 8, rows = xq ? 10 : 8;
   const width = xq ? 470 : 480, height = xq ? 520 : 480;
@@ -46,7 +71,7 @@ export default function Board({ kind, view, orientation, selected, onSquare, onD
     const row = xq ? Math.round((y - 35) / 50) : Math.floor(y / 60);
     if (file < 0 || file >= cols || row < 0 || row >= rows) return;
     const to = orientation === 'w' ? (rows - 1 - row) * cols + file : row * cols + cols - 1 - file;
-    if (!disabled) onDrag(from.square, to);
+    if (!locked) onDrag(from.square, to);
   }
   function navigate(e: KeyboardEvent, square: number) {
     const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
@@ -61,18 +86,18 @@ export default function Board({ kind, view, orientation, selected, onSquare, onD
     <div ref={outer} className={`board ${xq ? 'xiangqi-board' : 'chess-board'}`} style={{ aspectRatio: `${width}/${height}` }} role="group" aria-label={xq ? '中国象棋棋盘' : '国际象棋棋盘'}>
       <svg viewBox={`0 0 ${width} ${height}`} className="board-drawing" aria-hidden="true">
         <defs>
-          <linearGradient id="wood" x2="1" y2="1"><stop stopColor="#ecd8b4" /><stop offset=".48" stopColor="#e9d0a6" /><stop offset="1" stopColor="#e4c79a" /></linearGradient>
+          <linearGradient id="wood" x2=".8" y2="1"><stop stopColor="#f8faf3" /><stop offset=".5" stopColor="#e8eee3" /><stop offset="1" stopColor="#d6e0d4" /></linearGradient>
           <pattern id="grain" width="90" height="29" patternUnits="userSpaceOnUse"><path d="M-10 8Q35-2 100 11M-10 24Q60 16 100 27" fill="none" stroke="#8d6235" strokeOpacity=".055" strokeWidth="1" /></pattern>
           <marker id="hint-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c28c3c" /></marker>
         </defs>
         {xq ? <>
-          <rect width="470" height="520" fill="url(#wood)" /><rect width="470" height="520" fill="url(#grain)" />
-          <rect x="21" y="21" width="428" height="478" rx="1" fill="none" stroke="#947342" strokeWidth="1.7" />
-          {Array.from({ length: 10 }, (_, i) => <line key={`h${i}`} x1="35" x2="435" y1={35 + i * 50} y2={35 + i * 50} stroke="#997b50" strokeWidth="1.1" />)}
-          {Array.from({ length: 9 }, (_, i) => <g key={`v${i}`} stroke="#997b50" strokeWidth="1.1"><line x1={35 + i * 50} x2={35 + i * 50} y1="35" y2={i === 0 || i === 8 ? 485 : 235} />{i > 0 && i < 8 && <line x1={35 + i * 50} x2={35 + i * 50} y1="285" y2="485" />}</g>)}
-          <path d="m185 35 100 100m0-100-100 100m0 250 100 100m0-100-100 100" stroke="#997b50" strokeWidth="1.1" />
+          <rect width="470" height="520" rx="8" fill="url(#wood)" /><rect x="22" y="237" width="426" height="46" fill="#b9cec0" opacity=".2" />
+          <rect x="21" y="21" width="428" height="478" rx="4" fill="none" stroke="#83998b" strokeWidth="1.7" /><path d="M14 45V14h31m380 0h31v31M14 475v31h31m380 0h31v-31" stroke="#b4aa81" strokeWidth="2.5" fill="none" />
+          {Array.from({ length: 10 }, (_, i) => <line key={`h${i}`} x1="35" x2="435" y1={35 + i * 50} y2={35 + i * 50} stroke="#8b9f90" strokeWidth="1.1" />)}
+          {Array.from({ length: 9 }, (_, i) => <g key={`v${i}`} stroke="#8b9f90" strokeWidth="1.1"><line x1={35 + i * 50} x2={35 + i * 50} y1="35" y2={i === 0 || i === 8 ? 485 : 235} />{i > 0 && i < 8 && <line x1={35 + i * 50} x2={35 + i * 50} y1="285" y2="485" />}</g>)}
+          <path d="m185 35 100 100m0-100-100 100m0 250 100 100m0-100-100 100" stroke="#8b9f90" strokeWidth="1.1" />
           <text x="135" y="269" textAnchor="middle" className="river">楚 河</text><text x="335" y="269" textAnchor="middle" className="river">汉 界</text>
-          {[[1, 2], [7, 2], [1, 7], [7, 7], [0, 3], [2, 3], [4, 3], [6, 3], [8, 3], [0, 6], [2, 6], [4, 6], [6, 6], [8, 6]].map(([f, r], i) => <g key={i} transform={`translate(${35 + f * 50},${35 + r * 50})`} stroke="#997b50" strokeWidth="1" fill="none">{f > 0 && <path d="M-5-12v7h-7m7 17V5h-7" />}{f < 8 && <path d="M5-12v7h7M5 12V5h7" />}</g>)}
+          {[[1, 2], [7, 2], [1, 7], [7, 7], [0, 3], [2, 3], [4, 3], [6, 3], [8, 3], [0, 6], [2, 6], [4, 6], [6, 6], [8, 6]].map(([f, r], i) => <g key={i} transform={`translate(${35 + f * 50},${35 + r * 50})`} stroke="#8b9f90" strokeWidth="1" fill="none">{f > 0 && <path d="M-5-12v7h-7m7 17V5h-7" />}{f < 8 && <path d="M5-12v7h7M5 12V5h7" />}</g>)}
         </> : <>{Array.from({ length: 64 }, (_, i) => <rect key={i} x={i % 8 * 60} y={Math.floor(i / 8) * 60} width="60" height="60" fill={(Math.floor(i / 8) + i % 8) % 2 ? '#91a58c' : '#f0e8d4'} />)}</>}
         {view.lastMove && [view.lastMove.from, view.lastMove.to].map((s, i) => {
           const p = point(s); return xq ? <circle key={i} cx={p.x} cy={p.y} r="22" fill="#c3a45b" opacity=".24" /> : <rect key={i} x={p.x - 30} y={p.y - 30} width="60" height="60" fill="#e8cd70" opacity=".55" />;
@@ -84,15 +109,31 @@ export default function Board({ kind, view, orientation, selected, onSquare, onD
         const label = piece ? `${sideName(kind, piece.side)}${piece.label} ${coord(square)}` : `空位 ${coord(square)}`;
         const rotate = faceToFace && piece && piece.side !== orientation;
         const style: CSSProperties = { left: `${p.x / width * 100}%`, top: `${p.y / height * 100}%`, width: `${(xq ? 45 : 60) / width * 100}%`, height: `${(xq ? 45 : 60) / height * 100}%` };
-        return <button key={square} type="button" data-square={coord(square)} aria-label={label} aria-pressed={selected === square} aria-disabled={disabled}
+        return <button key={square} type="button" data-square={coord(square)} aria-label={label} aria-pressed={selected === square} aria-disabled={locked}
           className={`board-square ${xq ? 'xq-square' : 'intl-square'} ${selected === square ? 'selected' : ''} ${checked ? 'in-check' : ''} ${destinations.has(square) ? piece ? 'capture-target' : 'move-target' : ''}`}
           style={style} onKeyDown={e => navigate(e, square)}
-          onClick={() => { if (dragged.current) { dragged.current = false; return; } if (!disabled) onSquare(square); }}
+          onClick={() => { if (dragged.current) { dragged.current = false; return; } if (!locked) onSquare(square); }}
           onPointerDown={e => { dragged.current = false; start.current = { square, x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerUp={pointerUp} onPointerCancel={() => { start.current = null; }}>
-          {piece && (xq ? <span className={`xq-piece ${piece.side === 'w' ? 'red-piece' : 'black-piece'} ${rotate ? 'rotated' : ''}`}>{piece.label}</span> : <span className={rotate ? 'rotated intl-piece' : 'intl-piece'}><ChessPiece type={piece.type} side={piece.side} /></span>)}
+          {piece && !moving?.pieces.some(m => m.to === square) && <BoardPiece piece={piece} rotate={!!rotate} />}
         </button>;
       })}
+      {motion && moving && <div key={motion.key} className="move-animation" aria-hidden="true">
+        <svg className="move-flight-effects" viewBox={`0 0 ${width} ${height}`}>
+          {moving.pieces.map((move, i) => { const a = point(move.from), b = point(move.to); return <g key={i}>
+            <line className="flight-trail" x1={a.x} y1={a.y} x2={b.x} y2={b.y} pathLength="1" />
+            <circle className="departure-glow" cx={a.x} cy={a.y} r="19" />
+            <circle className={`landing-glow ${moving.captured ? 'capture-glow' : ''}`} cx={b.x} cy={b.y} r="24" />
+          </g>; })}
+        </svg>
+        {moving.captured && (() => { const { piece, square } = moving.captured, p = point(square); return <span className="captured-piece" style={{ left: `${p.x / width * 100}%`, top: `${p.y / height * 100}%`, width: `${(xq ? 45 : 60) / width * 100}%`, height: `${(xq ? 45 : 60) / height * 100}%` }}><BoardPiece piece={piece} rotate={faceToFace && piece.side !== orientation} /></span>; })()}
+        {moving.pieces.map((move, i) => {
+          const a = point(move.from), b = point(move.to), size = xq ? 45 : 60;
+          const style = { left: `${b.x / width * 100}%`, top: `${b.y / height * 100}%`, width: `${size / width * 100}%`, height: `${size / height * 100}%`, '--move-x': `${(a.x - b.x) / size * 100}%`, '--move-y': `${(a.y - b.y) / size * 100}%` } as CSSProperties;
+          return <span className="sliding-piece" key={i} style={style}><BoardPiece piece={move.piece} rotate={faceToFace && move.piece.side !== orientation} /></span>;
+        })}
+      </div>}
+
     </div>
     <div className="board-files" aria-hidden="true">{Array.from({ length: cols }, (_, i) => <span key={i}>{xq ? (orientation === 'w' ? ['九', '八', '七', '六', '五', '四', '三', '二', '一'][i] : i + 1) : 'abcdefgh'[orientation === 'w' ? i : 7 - i]}</span>)}</div>
   </div>;

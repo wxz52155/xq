@@ -16,7 +16,7 @@ export async function prepareOffline(note: (text: string) => void) {
     const actual = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
     if (actual !== asset.sha256) throw new Error('离线资源校验失败，请清理本站缓存后重新准备');
   }
-  note('正在保存离线资源…');
+  note('正在保存离线引擎与趣味音效…');
   await new Promise<void>((resolve, reject) => {
     const channel = new MessageChannel();
     const timer = setTimeout(() => { channel.port1.close(); reject(new Error('离线缓存超时，请重试')); }, 90_000);

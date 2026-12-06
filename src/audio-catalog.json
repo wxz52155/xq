@@ -1,0 +1,1529 @@
+{
+  "xiangqi": {
+    "move_king": {
+      "name": "将/帅走子",
+      "when": "将或帅移动落子时",
+      "clips": [
+        {
+          "id": "xq_mix_king",
+          "text": "帅动！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_king.mp3",
+          "voice": "/audio/pack/xiangqi/voice_king.mp3",
+          "side": "w"
+        },
+        {
+          "id": "xq_mix_king_alt",
+          "text": "将一挪！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_king_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_king_alt.mp3",
+          "side": "b"
+        },
+        {
+          "id": "xq_mix_king_alt2",
+          "text": "走将！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_king_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_king_alt2.mp3",
+          "side": "b"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_king.mp3"
+    },
+    "move_advisor": {
+      "name": "士/仕走子",
+      "when": "士或仕移动时",
+      "clips": [
+        {
+          "id": "xq_mix_advisor",
+          "text": "仕护驾！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_advisor.mp3",
+          "voice": "/audio/pack/xiangqi/voice_advisor.mp3",
+          "side": "w"
+        },
+        {
+          "id": "xq_mix_advisor_alt",
+          "text": "士上！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_advisor_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_advisor_alt.mp3"
+        },
+        {
+          "id": "xq_mix_advisor_alt2",
+          "text": "护驾！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_advisor_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_advisor_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_advisor.mp3"
+    },
+    "move_elephant": {
+      "name": "象/相飞象",
+      "when": "象或相走田字时",
+      "clips": [
+        {
+          "id": "xq_mix_elephant",
+          "text": "象飞咯！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_elephant.mp3",
+          "voice": "/audio/pack/xiangqi/voice_elephant.mp3"
+        },
+        {
+          "id": "xq_mix_elephant_alt2",
+          "text": "飞咯！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_elephant_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_elephant_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_elephant.mp3"
+    },
+    "move_horse": {
+      "name": "马跳马",
+      "when": "马走日字时",
+      "clips": [
+        {
+          "id": "xq_mix_horse",
+          "text": "马跳！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_horse.mp3",
+          "voice": "/audio/pack/xiangqi/voice_horse.mp3"
+        },
+        {
+          "id": "xq_mix_horse_alt",
+          "text": "跳！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_horse_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_horse_alt.mp3"
+        },
+        {
+          "id": "xq_mix_horse_alt2",
+          "text": "马到！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_horse_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_horse_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_horse.mp3"
+    },
+    "move_rook": {
+      "name": "车走子",
+      "when": "车横竖移动时",
+      "clips": [
+        {
+          "id": "xq_mix_rook",
+          "text": "车来了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_rook.mp3",
+          "voice": "/audio/pack/xiangqi/voice_rook.mp3"
+        },
+        {
+          "id": "xq_mix_rook_alt",
+          "text": "出车！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_rook_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_rook_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_rook.mp3"
+    },
+    "move_cannon_fire": {
+      "name": "炮打炮/开炮",
+      "when": "炮隔子攻击或移动开炮时",
+      "clips": [
+        {
+          "id": "xq_mix_cannon",
+          "text": "开炮！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon.mp3",
+          "voice": "/audio/pack/xiangqi/voice_cannon.mp3"
+        },
+        {
+          "id": "xq_mix_cannon_alt",
+          "text": "隔山打牛！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_cannon_alt.mp3"
+        },
+        {
+          "id": "xq_mix_cannon_alt2",
+          "text": "轰！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_cannon_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_cannon.mp3"
+    },
+    "move_cannon_setup": {
+      "name": "架炮",
+      "when": "炮走到架势位置（非吃子）时可播",
+      "clips": [
+        {
+          "id": "xq_mix_cannon_setup",
+          "text": "架炮！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon_setup.mp3",
+          "voice": "/audio/pack/xiangqi/voice_cannon_setup.mp3"
+        },
+        {
+          "id": "xq_mix_cannon_setup_alt",
+          "text": "炮就位！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon_setup_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_cannon_setup_alt.mp3"
+        },
+        {
+          "id": "xq_mix_cannon_setup_alt2",
+          "text": "架上！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cannon_setup_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_cannon_setup_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_cannon_setup.mp3"
+    },
+    "move_pawn": {
+      "name": "兵/卒拱卒",
+      "when": "兵或卒前进时",
+      "clips": [
+        {
+          "id": "xq_mix_pawn",
+          "text": "卒儿拱上！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_pawn.mp3",
+          "voice": "/audio/pack/xiangqi/voice_pawn.mp3"
+        },
+        {
+          "id": "xq_mix_pawn_alt2",
+          "text": "卒进！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_pawn_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_pawn_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_pawn_roll.mp3"
+    },
+    "pawn_cross_river": {
+      "name": "卒过河",
+      "when": "兵/卒越过河界那一步",
+      "clips": [
+        {
+          "id": "xq_mix_pawn_river",
+          "text": "过河啦！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_pawn_river.mp3",
+          "voice": "/audio/pack/xiangqi/voice_pawn_river.mp3"
+        },
+        {
+          "id": "xq_mix_pawn_river_alt",
+          "text": "过河卒！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_pawn_river_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_pawn_river_alt.mp3"
+        },
+        {
+          "id": "xq_mix_pawn_river_alt2",
+          "text": "杀过河啦！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_pawn_river_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_pawn_river_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_pawn_river.mp3"
+    },
+    "capture": {
+      "name": "吃子（通用）",
+      "when": "任意吃子；无分子特效时用这条",
+      "clips": [
+        {
+          "id": "xq_mix_capture",
+          "text": "吃掉！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture.mp3"
+        },
+        {
+          "id": "xq_mix_capture_smug",
+          "text": "谢谢款待！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_smug.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_smug.mp3"
+        },
+        {
+          "id": "xq_mix_capture_chomp",
+          "text": "一口闷！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_chomp.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_chomp.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_capture.mp3"
+    },
+    "capture_rook": {
+      "name": "车吃子",
+      "when": "用车吃子",
+      "clips": [
+        {
+          "id": "xq_mix_capture_rook",
+          "text": "车吃！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_rook.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_rook.mp3"
+        },
+        {
+          "id": "xq_mix_capture_rook_alt",
+          "text": "车拿下！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_rook_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_rook_alt.mp3"
+        },
+        {
+          "id": "xq_mix_capture_rook_alt2",
+          "text": "横扫！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_rook_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_rook_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_capture.mp3"
+    },
+    "capture_cannon": {
+      "name": "炮吃子",
+      "when": "用炮吃子",
+      "clips": [
+        {
+          "id": "xq_mix_capture_cannon",
+          "text": "炮打！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_cannon.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_cannon.mp3"
+        },
+        {
+          "id": "xq_mix_capture_cannon_alt",
+          "text": "隔山打！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_cannon_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_cannon_alt.mp3"
+        },
+        {
+          "id": "xq_mix_capture_cannon_alt2",
+          "text": "炮收！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_cannon_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_cannon_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_capture.mp3"
+    },
+    "capture_horse": {
+      "name": "马吃子",
+      "when": "用马吃子",
+      "clips": [
+        {
+          "id": "xq_mix_capture_horse",
+          "text": "马踩！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_horse.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_horse.mp3"
+        },
+        {
+          "id": "xq_mix_capture_horse_alt",
+          "text": "马吃掉！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_horse_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_horse_alt.mp3"
+        },
+        {
+          "id": "xq_mix_capture_horse_alt2",
+          "text": "踩中！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_horse_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_horse_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_capture.mp3"
+    },
+    "capture_pawn": {
+      "name": "兵卒吃子",
+      "when": "用兵/卒吃子",
+      "clips": [
+        {
+          "id": "xq_mix_capture_pawn",
+          "text": "卒吃！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_pawn.mp3",
+          "voice": "/audio/pack/xiangqi/voice_capture_pawn.mp3"
+        },
+        {
+          "id": "xq_mix_capture_pawn_alt",
+          "text": "小卒立功！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_pawn_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_pawn_alt.mp3"
+        },
+        {
+          "id": "xq_mix_capture_pawn_alt2",
+          "text": "卒拿下！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_capture_pawn_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_capture_pawn_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_capture.mp3"
+    },
+    "place": {
+      "name": "落子/出棋（泛用）",
+      "when": "无法区分棋子、或只想要落子声时",
+      "clips": [
+        {
+          "id": "xq_mix_place",
+          "text": "走！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_place.mp3",
+          "voice": "/audio/pack/xiangqi/voice_move.mp3"
+        },
+        {
+          "id": "xq_mix_place_alt",
+          "text": "落子！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_place_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_place_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_place.mp3"
+    },
+    "select": {
+      "name": "选子",
+      "when": "玩家点选己方棋子",
+      "clips": [
+        {
+          "id": "xq_mix_select",
+          "text": "就它！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_select.mp3",
+          "voice": "/audio/pack/xiangqi/voice_select.mp3"
+        },
+        {
+          "id": "xq_mix_select_alt",
+          "text": "选这个！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_select_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_select_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_select.mp3"
+    },
+    "cancel_select": {
+      "name": "取消选子",
+      "when": "取消当前选中",
+      "clips": [
+        {
+          "id": "xq_mix_cancel",
+          "text": "算了算了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cancel.mp3",
+          "voice": "/audio/pack/xiangqi/voice_cancel.mp3"
+        },
+        {
+          "id": "xq_mix_cancel_alt2",
+          "text": "换一个！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_cancel_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_cancel_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_cancel.mp3"
+    },
+    "check": {
+      "name": "将军",
+      "when": "形成将军",
+      "clips": [
+        {
+          "id": "xq_mix_check",
+          "text": "将军啦！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_check.mp3",
+          "voice": "/audio/pack/xiangqi/voice_check.mp3"
+        },
+        {
+          "id": "xq_mix_check_short",
+          "text": "将！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_check_short.mp3",
+          "voice": "/audio/pack/xiangqi/voice_check_short.mp3"
+        },
+        {
+          "id": "xq_mix_check_taunt",
+          "text": "往哪逃啊？",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_check_taunt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_check_taunt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_check.mp3"
+    },
+    "double_check": {
+      "name": "双将",
+      "when": "双将",
+      "clips": [
+        {
+          "id": "xq_mix_double_check",
+          "text": "双将！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_double_check.mp3",
+          "voice": "/audio/pack/xiangqi/voice_double_check.mp3"
+        },
+        {
+          "id": "xq_mix_double_check_alt",
+          "text": "两边将！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_double_check_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_double_check_alt.mp3"
+        },
+        {
+          "id": "xq_mix_double_check_alt2",
+          "text": "双杀将！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_double_check_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_double_check_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_double_check.mp3"
+    },
+    "respond_check": {
+      "name": "应将",
+      "when": "成功解除将军",
+      "clips": [
+        {
+          "id": "xq_mix_respond_check",
+          "text": "解掉！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_respond_check.mp3",
+          "voice": "/audio/pack/xiangqi/voice_respond_check.mp3"
+        },
+        {
+          "id": "xq_mix_respond_check_alt",
+          "text": "挡上！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_respond_check_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_respond_check_alt.mp3"
+        },
+        {
+          "id": "xq_mix_respond_check_alt2",
+          "text": "化险！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_respond_check_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_respond_check_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_respond_check.mp3"
+    },
+    "checkmate": {
+      "name": "将死/绝杀",
+      "when": "将死",
+      "clips": [
+        {
+          "id": "xq_mix_mate",
+          "text": "绝杀！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_mate.mp3",
+          "voice": "/audio/pack/xiangqi/voice_mate.mp3"
+        },
+        {
+          "id": "xq_mix_mate_alt",
+          "text": "没了没了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_mate_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_mate_alt.mp3"
+        },
+        {
+          "id": "xq_mix_mate_alt2",
+          "text": "将死啦！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_mate_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_mate_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_mate.mp3"
+    },
+    "undo": {
+      "name": "悔棋",
+      "when": "悔棋成功",
+      "clips": [
+        {
+          "id": "xq_mix_undo",
+          "text": "我重来啊！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_undo.mp3",
+          "voice": "/audio/pack/xiangqi/voice_undo.mp3"
+        },
+        {
+          "id": "xq_mix_undo_alt",
+          "text": "刚才那步当我没走！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_undo_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_undo_alt.mp3"
+        },
+        {
+          "id": "xq_mix_undo_slip",
+          "text": "对不起对不起，手滑了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_undo_slip.mp3",
+          "voice": "/audio/pack/xiangqi/voice_undo_slip.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_undo.mp3"
+    },
+    "game_start": {
+      "name": "开局",
+      "when": "对局开始",
+      "clips": [
+        {
+          "id": "xq_mix_start",
+          "text": "开棋喽！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_start.mp3",
+          "voice": "/audio/pack/xiangqi/voice_start.mp3"
+        },
+        {
+          "id": "xq_mix_start_alt",
+          "text": "开局！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_start_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_start_alt.mp3"
+        },
+        {
+          "id": "xq_mix_start_alt2",
+          "text": "上棋喽！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_start_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_start_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_start.mp3"
+    },
+    "restart": {
+      "name": "重开",
+      "when": "再来一盘/重开",
+      "clips": [
+        {
+          "id": "xq_mix_restart",
+          "text": "再来一盘！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_restart.mp3",
+          "voice": "/audio/pack/xiangqi/voice_restart.mp3"
+        },
+        {
+          "id": "xq_mix_restart_alt",
+          "text": "重来！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_restart_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_restart_alt.mp3"
+        },
+        {
+          "id": "xq_mix_restart_alt2",
+          "text": "再杀一盘！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_restart_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_restart_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_restart.mp3"
+    },
+    "win": {
+      "name": "胜利",
+      "when": "己方获胜",
+      "clips": [
+        {
+          "id": "xq_mix_win",
+          "text": "赢啦！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_win.mp3",
+          "voice": "/audio/pack/xiangqi/voice_win.mp3"
+        },
+        {
+          "id": "xq_mix_win_alt",
+          "text": "还有谁？",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_win_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_win_alt.mp3"
+        },
+        {
+          "id": "xq_mix_win_alt2",
+          "text": "拿下！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_win_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_win_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_win.mp3"
+    },
+    "lose": {
+      "name": "失败",
+      "when": "己方失败",
+      "clips": [
+        {
+          "id": "xq_mix_lose",
+          "text": "我怎么又输了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_lose.mp3",
+          "voice": "/audio/pack/xiangqi/voice_lose.mp3"
+        },
+        {
+          "id": "xq_mix_lose_alt",
+          "text": "完了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_lose_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_lose_alt.mp3"
+        },
+        {
+          "id": "xq_mix_lose_alt2",
+          "text": "栽了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_lose_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_lose_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_lose.mp3"
+    },
+    "resign": {
+      "name": "认输",
+      "when": "认输",
+      "clips": [
+        {
+          "id": "xq_mix_resign",
+          "text": "认栽！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_resign.mp3",
+          "voice": "/audio/pack/xiangqi/voice_resign.mp3"
+        },
+        {
+          "id": "xq_mix_resign_alt",
+          "text": "我不下了……",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_resign_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_resign_alt.mp3"
+        },
+        {
+          "id": "xq_mix_resign_alt2",
+          "text": "我认了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_resign_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_resign_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_resign.mp3"
+    },
+    "draw": {
+      "name": "和棋",
+      "when": "和棋成立",
+      "clips": [
+        {
+          "id": "xq_mix_draw",
+          "text": "和了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw.mp3",
+          "voice": "/audio/pack/xiangqi/voice_draw.mp3"
+        },
+        {
+          "id": "xq_mix_draw_alt",
+          "text": "握手言和！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_draw_alt.mp3"
+        },
+        {
+          "id": "xq_mix_draw_alt2",
+          "text": "平了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_draw_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_draw.mp3"
+    },
+    "draw_offer": {
+      "name": "求和",
+      "when": "提出和棋",
+      "clips": [
+        {
+          "id": "xq_mix_draw_offer",
+          "text": "和了呗？",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw_offer.mp3",
+          "voice": "/audio/pack/xiangqi/voice_draw_offer.mp3"
+        },
+        {
+          "id": "xq_mix_draw_offer_alt",
+          "text": "求和啊？",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw_offer_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_draw_offer_alt.mp3"
+        },
+        {
+          "id": "xq_mix_draw_offer_alt2",
+          "text": "和一手？",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_draw_offer_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_draw_offer_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_draw_offer.mp3"
+    },
+    "illegal": {
+      "name": "非法走子",
+      "when": "非法走法被拒绝",
+      "clips": [
+        {
+          "id": "xq_mix_illegal",
+          "text": "这步不行！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_illegal.mp3",
+          "voice": "/audio/pack/xiangqi/voice_illegal.mp3"
+        },
+        {
+          "id": "xq_mix_illegal_alt",
+          "text": "走不得！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_illegal_alt.mp3",
+          "voice": "/audio/pack/xiangqi/voice_illegal_alt.mp3"
+        },
+        {
+          "id": "xq_mix_illegal_alt2",
+          "text": "犯规啦！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_illegal_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_illegal_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_illegal.mp3"
+    },
+    "blocked": {
+      "name": "别马腿/塞象眼",
+      "when": "因蹩马腿或塞象眼无法走",
+      "clips": [
+        {
+          "id": "xq_mix_blocked",
+          "text": "卡住了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_blocked.mp3",
+          "voice": "/audio/pack/xiangqi/voice_blocked.mp3"
+        },
+        {
+          "id": "xq_mix_blocked_alt",
+          "text": "蹩住了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_blocked_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_blocked_alt.mp3"
+        },
+        {
+          "id": "xq_mix_blocked_alt2",
+          "text": "过不去！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_blocked_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_blocked_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_blocked.mp3"
+    },
+    "stalemate": {
+      "name": "困毙",
+      "when": "困毙",
+      "clips": [
+        {
+          "id": "xq_mix_stalemate",
+          "text": "闷宫了！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_stalemate.mp3",
+          "voice": "/audio/pack/xiangqi/voice_stalemate.mp3"
+        },
+        {
+          "id": "xq_mix_stalemate_alt",
+          "text": "困死了！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_stalemate_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_stalemate_alt.mp3"
+        },
+        {
+          "id": "xq_mix_stalemate_alt2",
+          "text": "无子可动！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_stalemate_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_stalemate_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_stalemate.mp3"
+    },
+    "perpetual_check": {
+      "name": "长将违规",
+      "when": "长将禁止被判",
+      "clips": [
+        {
+          "id": "xq_mix_perpetual",
+          "text": "长将不行！",
+          "primary": true,
+          "mixed": "/audio/pack/xiangqi/xq_mix_perpetual.mp3",
+          "voice": "/audio/pack/xiangqi/voice_perpetual.mp3"
+        },
+        {
+          "id": "xq_mix_perpetual_alt",
+          "text": "不许长将！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_perpetual_alt.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_perpetual_alt.mp3"
+        },
+        {
+          "id": "xq_mix_perpetual_alt2",
+          "text": "长将犯规！",
+          "primary": false,
+          "mixed": "/audio/pack/xiangqi/xq_mix_perpetual_alt2.mp3",
+          "voice": "/audio/pack/xiangqi/xq_voice_perpetual_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/xiangqi/foley_perpetual.mp3"
+    }
+  },
+  "chess": {
+    "move_king": {
+      "name": "国王走子",
+      "when": "国王移动（非易位）",
+      "clips": [
+        {
+          "id": "ch_mix_king",
+          "text": "王走！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_king.mp3",
+          "voice": "/audio/pack/chess/chess_voice_king.mp3"
+        },
+        {
+          "id": "ch_mix_king_alt",
+          "text": "国王动！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_king_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_king_alt.mp3"
+        },
+        {
+          "id": "ch_mix_king_alt2",
+          "text": "御驾挪！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_king_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_king_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_king.mp3"
+    },
+    "move_queen": {
+      "name": "后走子",
+      "when": "后移动",
+      "clips": [
+        {
+          "id": "ch_mix_queen",
+          "text": "后出击！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_queen.mp3",
+          "voice": "/audio/pack/chess/chess_voice_queen.mp3"
+        },
+        {
+          "id": "ch_mix_queen_alt",
+          "text": "后走！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_queen_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_queen_alt.mp3"
+        },
+        {
+          "id": "ch_mix_queen_alt2",
+          "text": "女王出击！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_queen_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_queen_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_queen.mp3"
+    },
+    "move_rook": {
+      "name": "车走子",
+      "when": "车移动（非易位）",
+      "clips": [
+        {
+          "id": "ch_mix_rook",
+          "text": "车冲！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_rook.mp3",
+          "voice": "/audio/pack/chess/chess_voice_rook.mp3"
+        },
+        {
+          "id": "ch_mix_rook_alt",
+          "text": "车走！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_rook_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_rook_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_rook.mp3"
+    },
+    "move_bishop": {
+      "name": "象走子",
+      "when": "象斜走",
+      "clips": [
+        {
+          "id": "ch_mix_bishop",
+          "text": "象斜飞！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_bishop.mp3",
+          "voice": "/audio/pack/chess/chess_voice_bishop.mp3"
+        },
+        {
+          "id": "ch_mix_bishop_alt",
+          "text": "斜走！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_bishop_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_bishop_alt.mp3"
+        },
+        {
+          "id": "ch_mix_bishop_alt2",
+          "text": "主教飞！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_bishop_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_bishop_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_bishop.mp3"
+    },
+    "move_knight": {
+      "name": "马走子",
+      "when": "马跳跃",
+      "clips": [
+        {
+          "id": "ch_mix_knight",
+          "text": "马跳！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_knight.mp3",
+          "voice": "/audio/pack/chess/chess_voice_knight.mp3"
+        },
+        {
+          "id": "ch_mix_knight_alt",
+          "text": "骑士跳！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_knight_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_knight_alt.mp3"
+        },
+        {
+          "id": "ch_mix_knight_alt2",
+          "text": "拐弯跳！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_knight_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_knight_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_knight.mp3"
+    },
+    "move_pawn": {
+      "name": "兵走子",
+      "when": "兵前进（非吃过路兵、非升变）",
+      "clips": [
+        {
+          "id": "ch_mix_pawn",
+          "text": "兵进！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_pawn.mp3",
+          "voice": "/audio/pack/chess/chess_voice_pawn.mp3"
+        },
+        {
+          "id": "ch_mix_pawn_alt2",
+          "text": "兵拱！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_pawn_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_pawn_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_pawn.mp3"
+    },
+    "capture": {
+      "name": "吃子",
+      "when": "普通吃子",
+      "clips": [
+        {
+          "id": "ch_mix_capture",
+          "text": "吃掉！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_capture.mp3",
+          "voice": "/audio/pack/chess/chess_voice_capture.mp3"
+        },
+        {
+          "id": "ch_mix_capture_alt",
+          "text": "收下！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_capture_alt.mp3",
+          "voice": "/audio/pack/chess/chess_voice_capture_alt.mp3"
+        },
+        {
+          "id": "ch_mix_capture_alt2",
+          "text": "拿下！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_capture_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_capture_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_capture.mp3"
+    },
+    "castle_kingside": {
+      "name": "短易位/王车易位",
+      "when": "短易位完成",
+      "clips": [
+        {
+          "id": "ch_mix_castle_short",
+          "text": "王车易位！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_castle_short.mp3",
+          "voice": "/audio/pack/chess/chess_voice_castle_short.mp3"
+        },
+        {
+          "id": "ch_mix_castle_short_alt",
+          "text": "短易位！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_castle_short_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_castle_short_alt.mp3"
+        },
+        {
+          "id": "ch_mix_castle_short_alt2",
+          "text": "王车一换！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_castle_short_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_castle_short_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_castle_short.mp3"
+    },
+    "castle_queenside": {
+      "name": "长易位",
+      "when": "长易位完成",
+      "clips": [
+        {
+          "id": "ch_mix_castle_long",
+          "text": "长易位！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_castle_long.mp3",
+          "voice": "/audio/pack/chess/chess_voice_castle_long.mp3"
+        },
+        {
+          "id": "ch_mix_castle_long_alt",
+          "text": "王后翼易位！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_castle_long_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_castle_long_alt.mp3"
+        },
+        {
+          "id": "ch_mix_castle_long_alt2",
+          "text": "长换位！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_castle_long_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_castle_long_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_castle_long.mp3"
+    },
+    "en_passant": {
+      "name": "吃过路兵",
+      "when": "吃过路兵",
+      "clips": [
+        {
+          "id": "ch_mix_en_passant",
+          "text": "吃过路兵！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_en_passant.mp3",
+          "voice": "/audio/pack/chess/chess_voice_en_passant.mp3"
+        },
+        {
+          "id": "ch_mix_en_passant_alt",
+          "text": "过路吃！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_en_passant_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_en_passant_alt.mp3"
+        },
+        {
+          "id": "ch_mix_en_passant_alt2",
+          "text": "斜切掉！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_en_passant_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_en_passant_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_en_passant.mp3"
+    },
+    "promote_queen": {
+      "name": "兵升后",
+      "when": "兵升变为后",
+      "clips": [
+        {
+          "id": "ch_mix_promote_queen",
+          "text": "兵升后！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_promote_queen.mp3",
+          "voice": "/audio/pack/chess/chess_voice_promote_queen.mp3"
+        },
+        {
+          "id": "ch_mix_promote_queen_alt",
+          "text": "变皇后！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_promote_queen_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_promote_queen_alt.mp3"
+        },
+        {
+          "id": "ch_mix_promote_queen_alt2",
+          "text": "升成后！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_promote_queen_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_promote_queen_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_promote.mp3"
+    },
+    "promote_other": {
+      "name": "兵升变（车/马/象）",
+      "when": "升变为后以外棋子，共用升变通称",
+      "clips": [
+        {
+          "id": "ch_mix_promote",
+          "text": "升变！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_promote.mp3",
+          "voice": "/audio/pack/chess/chess_voice_promote.mp3"
+        },
+        {
+          "id": "ch_mix_promote_alt",
+          "text": "变身！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_promote_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_promote_alt.mp3"
+        },
+        {
+          "id": "ch_mix_promote_alt2",
+          "text": "升级啦！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_promote_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_promote_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_promote.mp3"
+    },
+    "check": {
+      "name": "将军",
+      "when": "将军",
+      "clips": [
+        {
+          "id": "ch_mix_check",
+          "text": "将军！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_check.mp3",
+          "voice": "/audio/pack/chess/chess_voice_check.mp3"
+        },
+        {
+          "id": "ch_mix_check_alt",
+          "text": "将！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_check_alt.mp3",
+          "voice": "/audio/pack/chess/chess_voice_check_alt.mp3"
+        },
+        {
+          "id": "ch_mix_check_alt2",
+          "text": "将军啦！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_check_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_check_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_check.mp3"
+    },
+    "checkmate": {
+      "name": "将死",
+      "when": "将死",
+      "clips": [
+        {
+          "id": "ch_mix_mate",
+          "text": "将死！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_mate.mp3",
+          "voice": "/audio/pack/chess/chess_voice_mate.mp3"
+        },
+        {
+          "id": "ch_mix_mate_alt",
+          "text": "将死啦！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_mate_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_mate_alt.mp3"
+        },
+        {
+          "id": "ch_mix_mate_alt2",
+          "text": "绝杀！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_mate_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_mate_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_mate.mp3"
+    },
+    "stalemate": {
+      "name": "逼和",
+      "when": "逼和",
+      "clips": [
+        {
+          "id": "ch_mix_stalemate",
+          "text": "逼和！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_stalemate.mp3",
+          "voice": "/audio/pack/chess/chess_voice_stalemate.mp3"
+        },
+        {
+          "id": "ch_mix_stalemate_alt",
+          "text": "和棋困死！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_stalemate_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_stalemate_alt.mp3"
+        },
+        {
+          "id": "ch_mix_stalemate_alt2",
+          "text": "无子可动！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_stalemate_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_stalemate_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_stalemate.mp3"
+    },
+    "place": {
+      "name": "落子（泛用）",
+      "when": "无法区分棋子时",
+      "clips": [
+        {
+          "id": "ch_mix_place",
+          "text": "走！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_place.mp3",
+          "voice": "/audio/pack/chess/chess_voice_place.mp3"
+        },
+        {
+          "id": "ch_mix_place_alt",
+          "text": "落子！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_place_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_place_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_place.mp3"
+    },
+    "select": {
+      "name": "选子",
+      "when": "选中棋子",
+      "clips": [
+        {
+          "id": "ch_mix_select",
+          "text": "就它！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_select.mp3",
+          "voice": "/audio/pack/chess/chess_voice_select.mp3"
+        },
+        {
+          "id": "ch_mix_select_alt",
+          "text": "选中！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_select_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_select_alt.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_select.mp3"
+    },
+    "cancel_select": {
+      "name": "取消选子",
+      "when": "取消选中",
+      "clips": [
+        {
+          "id": "ch_mix_cancel",
+          "text": "算了！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_cancel.mp3",
+          "voice": "/audio/pack/chess/chess_voice_cancel.mp3"
+        },
+        {
+          "id": "ch_mix_cancel_alt2",
+          "text": "不选了！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_cancel_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_cancel_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_cancel.mp3"
+    },
+    "undo": {
+      "name": "悔棋",
+      "when": "悔棋",
+      "clips": [
+        {
+          "id": "ch_mix_undo",
+          "text": "我重来啊！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_undo.mp3",
+          "voice": "/audio/pack/chess/chess_voice_undo.mp3"
+        },
+        {
+          "id": "ch_mix_undo_alt",
+          "text": "撤回！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_undo_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_undo_alt.mp3"
+        },
+        {
+          "id": "ch_mix_undo_alt2",
+          "text": "手滑重来！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_undo_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_undo_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_undo.mp3"
+    },
+    "game_start": {
+      "name": "开局",
+      "when": "对局开始",
+      "clips": [
+        {
+          "id": "ch_mix_start",
+          "text": "开棋喽！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_start.mp3",
+          "voice": "/audio/pack/chess/chess_voice_start.mp3"
+        },
+        {
+          "id": "ch_mix_start_alt",
+          "text": "开局！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_start_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_start_alt.mp3"
+        },
+        {
+          "id": "ch_mix_start_alt2",
+          "text": "开战喽！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_start_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_start_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_start.mp3"
+    },
+    "win": {
+      "name": "胜利",
+      "when": "获胜",
+      "clips": [
+        {
+          "id": "ch_mix_win",
+          "text": "赢啦！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_win.mp3",
+          "voice": "/audio/pack/chess/chess_voice_win.mp3"
+        },
+        {
+          "id": "ch_mix_win_alt",
+          "text": "胜利！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_win_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_win_alt.mp3"
+        },
+        {
+          "id": "ch_mix_win_alt2",
+          "text": "拿下！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_win_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_win_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_win.mp3"
+    },
+    "resign": {
+      "name": "认输",
+      "when": "认输",
+      "clips": [
+        {
+          "id": "ch_mix_resign",
+          "text": "认栽！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_resign.mp3",
+          "voice": "/audio/pack/chess/chess_voice_resign.mp3"
+        },
+        {
+          "id": "ch_mix_resign_alt",
+          "text": "投降！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_resign_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_resign_alt.mp3"
+        },
+        {
+          "id": "ch_mix_resign_alt2",
+          "text": "我不下了！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_resign_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_resign_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_resign.mp3"
+    },
+    "illegal": {
+      "name": "非法走子",
+      "when": "非法走法",
+      "clips": [
+        {
+          "id": "ch_mix_illegal",
+          "text": "这步不行！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_illegal.mp3",
+          "voice": "/audio/pack/chess/chess_voice_illegal.mp3"
+        },
+        {
+          "id": "ch_mix_illegal_alt",
+          "text": "走不得！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_illegal_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_illegal_alt.mp3"
+        },
+        {
+          "id": "ch_mix_illegal_alt2",
+          "text": "不行啊！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_illegal_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_illegal_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_illegal.mp3"
+    },
+    "draw": {
+      "name": "和棋",
+      "when": "和棋（非逼和）",
+      "clips": [
+        {
+          "id": "ch_mix_draw",
+          "text": "和了！",
+          "primary": true,
+          "mixed": "/audio/pack/chess/ch_mix_draw.mp3",
+          "voice": "/audio/pack/chess/chess_voice_draw.mp3"
+        },
+        {
+          "id": "ch_mix_draw_alt",
+          "text": "平局！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_draw_alt.mp3",
+          "voice": "/audio/pack/chess/ch_voice_draw_alt.mp3"
+        },
+        {
+          "id": "ch_mix_draw_alt2",
+          "text": "握手！",
+          "primary": false,
+          "mixed": "/audio/pack/chess/ch_mix_draw_alt2.mp3",
+          "voice": "/audio/pack/chess/ch_voice_draw_alt2.mp3"
+        }
+      ],
+      "foley": "/audio/pack/chess/chess_foley_draw.mp3"
+    }
+  }
+}
