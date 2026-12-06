@@ -2,10 +2,10 @@ name: Native Android APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', 'assets/**', 'src/audio-catalog.json', 'scripts/prepare-audio.mjs', '.github/workflows/android.yml']
+    paths: ['android/**', 'assets/**', 'src/audio-catalog.json', 'src/game.ts', 'src/rules/**', 'scripts/prepare-audio.mjs', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
@@ -37,7 +37,16 @@ jobs:
       - run: npm ci
       - name: Prepare native audio and cross-platform rules fixtures
         run: node android/scripts/prepare.mjs
+      - uses: actions/cache@v4
+        id: native-engines
+        with:
+          path: |
+            android/app/src/main/jniLibs
+            android/app/src/main/assets/licenses/Fairy-Stockfish-*.txt
+            android/fairy-stockfish-source.tar.gz
+          key: native-engines-linux-ndk27-${{ hashFiles('android/scripts/build-engines.sh') }}
       - name: Compile real native offline engines for phone and tablet CPUs
+        if: steps.native-engines.outputs.cache-hit != 'true'
         run: bash android/scripts/build-engines.sh
       - name: Load release signing identity
         id: signing
@@ -71,10 +80,8 @@ jobs:
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/apk/androidTest/debug/*.apk
             android/app/build/reports/
-      - name: Prepare signed release and verified update manifest
+      - name: Stage signed APK and verified update manifest
         if: steps.signing.outputs.signed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p android/release
           cp android/app/build/outputs/apk/release/app-release.apk android/release/yijian-android.apk
@@ -86,7 +93,11 @@ jobs:
           const apk=fs.readFileSync('android/release/yijian-android.apk');
           fs.writeFileSync('android/release/update.json',JSON.stringify({versionCode:1000+run,versionName:`1.0.${run}`,url:`https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${tag}/yijian-android.apk`,sha256:crypto.createHash('sha256').update(apk).digest('hex'),notes:'原生 Android 棋室：立体棋盘、离线 AI、联机语音、面对面与手机平板适配。'},null,2));
           JS
-          gh release create "android-v1.0.${{ github.run_number }}" android/release/* --target "$GITHUB_SHA" --title "弈间 Android 1.0.${{ github.run_number }}" --notes '原生 Android APK。配套源代码在本标签，原生 AI 引擎源代码随附。应用内可检查并校验升级。'
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.signed == 'true'
+        with:
+          name: signed-android-release
+          path: android/release/
   device-tests:
     needs: apk
     runs-on: ubuntu-latest
@@ -118,3 +129,20 @@ jobs:
             adb shell am instrument -w cc.nanpo.xq.test/androidx.test.runner.AndroidJUnitRunner | tee native-device-test.txt
             ! grep -E 'FAILURES|INSTRUMENTATION_FAILED|Process crashed' native-device-test.txt
             grep 'OK (' native-device-test.txt
+  release:
+    needs: [apk, device-tests]
+    if: github.ref == 'refs/heads/main' && needs.apk.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-android-release
+          path: release
+      - name: Publish signed APK after device tests pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="android-v1.0.$GITHUB_RUN_NUMBER"
+          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "弈间 Android 1.0.$GITHUB_RUN_NUMBER" --notes '原生 Android APK。配套源代码在本标签，原生 AI 引擎源代码随附。应用内可检查并校验升级。'

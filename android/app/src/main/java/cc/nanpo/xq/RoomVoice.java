@@ -19,7 +19,7 @@ public final class RoomVoice {
         pc=factory.createPeerConnection(config,new PeerConnection.Observer(){
             public void onSignalingChange(PeerConnection.SignalingState s){}public void onIceConnectionReceivingChange(boolean r){}public void onIceGatheringChange(PeerConnection.IceGatheringState s){}
             public void onIceConnectionChange(PeerConnection.IceConnectionState s){main.post(()->{if(gen!=generation)return;if(s==PeerConnection.IceConnectionState.CONNECTED||s==PeerConnection.IceConnectionState.COMPLETED)status.accept("语音已连接");if(s==PeerConnection.IceConnectionState.FAILED||s==PeerConnection.IceConnectionState.DISCONNECTED)status.accept("语音暂未连通，可重连语音或切换网络");});}
-            public void onIceCandidate(IceCandidate c){main.post(()->{if(gen==generation)send.accept(GameState.obj("candidate",GameState.obj("candidate",c.sdp,"sdpMid",c.sdpMid,"sdpMLineIndex",c.sdpMLineIndex)));});}
+            public void onIceCandidate(IceCandidate c){main.post(()->{if(gen==generation)send.accept(GameState.obj("candidate",GameState.obj("candidate",c.sdp,"sdpMid",c.sdpMid==null?JSONObject.NULL:c.sdpMid,"sdpMLineIndex",c.sdpMLineIndex)));});}
             public void onIceCandidatesRemoved(IceCandidate[] c){}public void onAddStream(MediaStream s){}public void onRemoveStream(MediaStream s){}public void onDataChannel(DataChannel c){}public void onRenegotiationNeeded(){}
             public void onAddTrack(RtpReceiver r,MediaStream[] streams){if(r.track() instanceof AudioTrack)((AudioTrack)r.track()).setEnabled(true);}
         });
