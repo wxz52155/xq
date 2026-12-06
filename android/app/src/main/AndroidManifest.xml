@@ -11,6 +11,6 @@
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
             <intent-filter android:autoVerify="false"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" android:host="xq.nanpo.cc" /></intent-filter>
         </activity>
-        <provider android:name=".ApkProvider" android:authorities="cc.nanpo.xq.apk" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".ApkProvider" android:authorities="${applicationId}.apk" android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

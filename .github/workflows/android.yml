@@ -82,12 +82,17 @@ jobs:
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/apk/androidTest/debug/*.apk
             android/app/build/reports/
-      - name: Stage signed APK and verified update manifest
-        if: steps.signing.outputs.signed == 'true'
+      - name: Stage APK and matching engine source
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
         run: |
           mkdir -p android/release
-          cp android/app/build/outputs/apk/release/app-release.apk android/release/yijian-android.apk
           cp android/fairy-stockfish-source.tar.gz android/release/
+          if [ "$SIGNED" != 'true' ]; then
+            cp android/app/build/outputs/apk/debug/app-debug.apk android/release/yijian-android-preview.apk
+            exit 0
+          fi
+          cp android/app/build/outputs/apk/release/app-release.apk android/release/yijian-android.apk
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import crypto from 'node:crypto';
@@ -96,9 +101,8 @@ jobs:
           fs.writeFileSync('android/release/update.json',JSON.stringify({versionCode:1000+run,versionName:`1.0.${run}`,url:`https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${tag}/yijian-android.apk`,sha256:crypto.createHash('sha256').update(apk).digest('hex'),notes:'原生 Android 棋室：立体棋盘、离线 AI、联机语音、面对面与手机平板适配。'},null,2));
           JS
       - uses: actions/upload-artifact@v4
-        if: steps.signing.outputs.signed == 'true'
         with:
-          name: signed-android-release
+          name: android-release-package
           path: android/release/
   device-tests:
     needs: apk
@@ -128,23 +132,28 @@ jobs:
           script: |
             adb install $(find native-apks -name app-debug.apk | head -1)
             adb install $(find native-apks -name '*androidTest.apk' | head -1)
-            adb shell am instrument -w cc.nanpo.xq.test/androidx.test.runner.AndroidJUnitRunner | tee native-device-test.txt
+            adb shell am instrument -w cc.nanpo.xq.preview.test/androidx.test.runner.AndroidJUnitRunner | tee native-device-test.txt
             ! grep -E 'FAILURES|INSTRUMENTATION_FAILED|Process crashed' native-device-test.txt
             grep 'OK (' native-device-test.txt
   release:
     needs: [apk, device-tests]
-    if: github.ref == 'refs/heads/main' && needs.apk.outputs.signed == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: signed-android-release
+          name: android-release-package
           path: release
-      - name: Publish signed APK after device tests pass
+      - name: Publish APK after device tests pass
         env:
           GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ needs.apk.outputs.signed }}
         run: |
-          tag="android-v1.0.$GITHUB_RUN_NUMBER"
-          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "弈间 Android 1.0.$GITHUB_RUN_NUMBER" --notes '原生 Android APK。配套源代码在本标签，原生 AI 引擎源代码随附。应用内可检查并校验升级。'
+          version="1.0.$GITHUB_RUN_NUMBER"
+          if [ "$SIGNED" = 'true' ]; then
+            gh release create "android-v$version" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "弈间 Android $version" --notes '原生 Android 正式版。应用启动后会自动检测更新，下载后由系统确认安装。对应的引擎源码随附。'
+          else
+            gh release create "android-preview-v$version" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "弈间 Android $version 预览版" --notes '可直接下载 yijian-android-preview.apk（Android 8.0 及以上）。手机和平板模拟器测试已通过。预览版使用独立包名与测试签名，后续预览更新以 Releases 下载页为准。'
+          fi

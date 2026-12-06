@@ -82,7 +82,7 @@ public final class MainActivity extends Activity implements RoomClient.Listener 
     private void handleIntent(Intent intent){if(intent!=null&&intent.getData()!=null){try{String code=RoomClient.parseCode(intent.getData().toString());new AlertDialog.Builder(this).setTitle("进入好友房间 "+code+"？").setNegativeButton("取消",null).setPositiveButton("进入",(d,w)->{cancelAi();voice.close();room.join(code);}).show();}catch(Exception ignored){}}}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);handleIntent(intent);}
     @Override public void onConfigurationChanged(Configuration configuration){super.onConfigurationChanged(configuration);buildUi();}
-    @Override protected void onPause(){super.onPause();voice.disableMicrophone();sounds.stop();}
+    @Override protected void onPause(){super.onPause();if(updates!=null)updates.paused();voice.disableMicrophone();sounds.stop();}
     @Override protected void onResume(){super.onResume();if(updates!=null)updates.resumed();}
     @Override public void onBackPressed(){if(fullscreen)toggleFullscreen();else if(replay>=0){replay=-1;render();scheduleAi(false);}else super.onBackPressed();}
     @Override protected void onDestroy(){destroyed=true;cancelAi();voice.dispose();room.close();sounds.stop();updates.close();aiExecutor.shutdownNow();io.shutdown();super.onDestroy();}

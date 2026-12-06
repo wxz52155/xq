@@ -15,7 +15,7 @@ Android 8.0+；支持 arm64-v8a、armeabi-v7a、x86_64，手机和平板按窗�
 5. 运行 Java 单元测试、Android Lint、生成 APK 与测试 APK。
 6. 在手机、平板两种 Android 模拟器中检查原生棋盘绘制和两种离线 AI 的合法应手。
 
-构建的 `yijian-native-apk` artifact 包含可安装的调试预览 APK 和测试报告。正式签名配置完成后，自动发布 GitHub Release APK 和 `update.json`。调试预览版不作为应用内正式更新渠道。
+手机和平板模拟器测试通过后，GitHub Actions 会将 APK 发布到 [Releases](https://github.com/wxz52155/xq/releases)。预览版可直接下载 `yijian-android-preview.apk`，使用独立包名 `cc.nanpo.xq.preview`。配置正式签名后，工作流发布 `yijian-android.apk` 和 `update.json`。Actions 产物另外保留测试 APK 和报告。
 
 ## 正式签名与应用内更新
 
@@ -28,7 +28,7 @@ Android 8.0+；支持 arm64-v8a、armeabi-v7a、x86_64，手机和平板按窗�
 
 配置后下一次构建发布 `android-v1.0.N`，包含 `yijian-android.apk`、SHA-256 更新清单和对应原生引擎源码。更新下载前后检查官方 HTTPS 地址、完整 SHA-256、包名、版本递增、与已安装应用一致的签名。只有全部通过才调用系统安装器；安装需要用户确认。应用不申请静默安装、文件系统全盘访问或设备管理员权限。
 
-应当妥善备份同一签名文件；丢失后无法继续覆盖升级现有安装。APK 更新逻辑读取 GitHub 正式 Release，不发布未签名包，也不拿每次临时生成的调试密钥充当正式身份。
+App 首次进入前台检查更新，之后在打开或返回 App 时，最多每 24 小时自动检查一次。设置里的“检查 APK 更新”可以随时手动检查。后台自动检查没有结果时不弹窗。正式版可下载并安装同签名更新。预览版发现新版本时打开对应 Release 页面，两个渠道可通过 JSON 棋谱导入导出迁移对局。请保管好正式签名文件，用同一密钥签署后续版本。
 
 ## 联机与隐私
 
